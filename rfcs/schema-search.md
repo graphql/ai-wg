@@ -384,7 +384,7 @@ operation and executes it, with no second search. Each extra search costs an LLM
 round trip and puts another slice into the context. In the experiments of the
 working group, sessions with several searches filled the context, and smaller
 models lost track of the task. So a service aims to answer all intents in one
-response, and requirement 5 gives it room to add nearby context.
+response, and requirement 6 gives it room to add nearby context.
 
 A successful search returns `200 OK` with a schema slice in SDL. The media type
 of the response is `text/plain; charset=utf-8` for now. SDL has no registered
@@ -412,26 +412,28 @@ work.
 3. Every definition in the slice MUST be a subset of the same definition in the
    full schema. The slice MUST NOT rename, retype or add anything. An operation
    that validates against the slice MUST validate against the full schema.
-4. The slice SHOULD omit unrelated elements, except those needed to satisfy
-   requirements 1 to 3. Structural validity takes priority over relevance. For
+4. The slice SHOULD describe every result of an operation that validates against
+   it. A value that a field returns SHOULD be one that the slice declares.
+5. The slice SHOULD omit unrelated elements, except those needed to satisfy
+   requirements 1 to 4. Structural validity takes priority over relevance. For
    example, a mutation-only or subscription-only match still needs the service's
    query root type with at least one existing field and its dependencies. The
-   service MUST NOT invent a placeholder field. Requirement 5 allows nearby
+   service MUST NOT invent a placeholder field. Requirement 6 allows nearby
    context within a size budget.
-5. The slice MAY include fields and types that the intents did not match, if
+6. The slice MAY include fields and types that the intents did not match, if
    they are small and likely to be useful. Examples are scalar fields on a
    matched type, sibling fields, and several paths to the root. The working
    group calls this the size budget. The service chooses this budget and how to
    measure it. The budget is an implementation heuristic, not a limit that the
    client sees. The base contract defines neither a token-counting method nor a
    maximum response size. If required dependencies exceed the budget, the
-   service MUST preserve requirements 1 to 3 even if that makes the slice larger
-   than the budget. A client cannot assume that a response fits its context
-   window.
-6. A service MAY omit descriptions. In early experiments, dropping descriptions
+   service MUST preserve requirements 1 to 3, and SHOULD preserve requirement 4,
+   even if that makes the slice larger than the budget. A client cannot assume
+   that a response fits its context window.
+7. A service MAY omit descriptions. In early experiments, dropping descriptions
    cut the token count by about half. A service SHOULD keep a description when
    it is the only explanation of what a field does.
-7. The slice MUST NOT contain scores, ranks or other search metadata. The
+8. The slice MUST NOT contain scores, ranks or other search metadata. The
    response is a schema and nothing else.
 
 Requirement 3 makes the slice safe to use. A client can use the slice as the
@@ -446,11 +448,11 @@ this contract. It tree-shakes the full schema (removes everything that the
 matches do not need) down to the root paths of the matching types. It returns
 the result as SDL. Today it does not guarantee requirement 1. This proposal
 makes validity a requirement, with the rules below. It also adds trimming at the
-field level (requirement 4) and the size budget (requirement 5).
+field level (requirement 5) and the size budget (requirement 6).
 
 #### Keeping a slice valid
 
-A trimmed schema breaks easily. To meet requirements 1 and 3, a slice follows
+A trimmed schema breaks easily. To meet requirements 1, 3 and 4, a slice follows
 these rules:
 
 - An object or interface type stays only if it keeps at least one field. If a
@@ -460,6 +462,9 @@ these rules:
   slice. The type keeps every field of that interface that the slice includes.
 - A union keeps only the members that are in the slice. If no member remains,
   the service drops the union.
+- An enum keeps all its values if a field in the slice returns it. An enum that
+  the slice uses only in arguments and input fields MAY omit values, except a
+  value that a default value in the slice uses.
 - A field keeps all its required arguments, and an input type keeps all its
   required fields. A slice MAY omit an optional argument or an optional input
   field. Default values and `@oneOf` stay as they are. Without these rules, an
@@ -469,23 +474,98 @@ these rules:
   the full schema with the same name and type.
 
 A conformance test can check the last rule directly. Together, the rules are
-meant to give the guarantee of requirement 3 about operations. A service can
-trim output enum values or union members. Then a response can contain values
-that the slice does not declare. A client that generates exhaustive code from a
-slice must allow for unknown values.
+meant to give the guarantee of requirement 3. The enum rule gives the guarantee
+of requirement 4 for enums.
 
 The first rule follows the September 2025 edition, which requires an object or
 interface type to define at least one field. The GraphQL working group is
-relaxing this rule in [graphql-spec#1227][spec-1227], [#1228][spec-1228] and
-[#1229][spec-1229], partly for schema subsets for AI. Under an edition that
-adopts these changes, a slice can keep an empty referenced type, such as
-`type Book {}`, instead of dropping it. Such a slice is valid only under that
-edition, so a client that parses an older edition says so with `v`
-([section 2](#2-request-parameters)). This document requires neither behavior.
+relaxing this rule in [graphql-spec#1228][spec-1228] and [#1249][spec-1249],
+partly for schema subsets for AI. Under an edition that adopts these changes, a
+slice can keep an empty referenced type, such as `type Book {}`, instead of
+dropping it. Such a slice is valid only under that edition, so a client that
+parses an older edition says so with `v` ([section 2](#2-request-parameters)).
+This document requires neither behavior.
 
-[spec-1227]: https://github.com/graphql/graphql-spec/pull/1227
 [spec-1228]: https://github.com/graphql/graphql-spec/pull/1228
-[spec-1229]: https://github.com/graphql/graphql-spec/pull/1229
+[spec-1249]: https://github.com/graphql/graphql-spec/pull/1249
+
+To show the enum rule, take this part of a GitHub-like schema:
+
+```graphql
+type Query {
+  repository(owner: String!, name: String!): Repository
+}
+
+type Repository {
+  pullRequests(orderBy: PullRequestOrderField): [PullRequest!]!
+}
+
+type PullRequest {
+  title: String!
+  state: PullRequestState!
+}
+
+enum PullRequestState {
+  OPEN
+  CLOSED
+  MERGED
+}
+
+enum PullRequestOrderField {
+  CREATED_AT
+  UPDATED_AT
+  COMMENTS
+}
+```
+
+A search for "the state of each pull request" keeps every value of
+`PullRequestState`, because `state` can return any of them:
+
+```graphql
+type Query {
+  repository(owner: String!, name: String!): Repository
+}
+
+type Repository {
+  pullRequests: [PullRequest!]!
+}
+
+type PullRequest {
+  state: PullRequestState!
+}
+
+enum PullRequestState {
+  OPEN
+  CLOSED
+  MERGED
+}
+```
+
+A search for "the most recently updated pull requests" can keep one value of
+`PullRequestOrderField`, because the client only sends it:
+
+```graphql
+type Query {
+  repository(owner: String!, name: String!): Repository
+}
+
+type Repository {
+  pullRequests(orderBy: PullRequestOrderField): [PullRequest!]!
+}
+
+type PullRequest {
+  title: String!
+}
+
+enum PullRequestOrderField {
+  UPDATED_AT
+}
+```
+
+Unions and interfaces can still be trimmed, because keeping every possible type
+can be costly. In the [example](#example) below, `GitObject` keeps only
+`Commit`. A result can then name an omitted type in `__typename`, so a client
+that generates exhaustive code from a slice must allow for unknown types.
 
 #### Example
 
@@ -830,7 +910,7 @@ and it returns that part of the schema.
 
 A parameter can include or exclude descriptions explicitly. A client that wants
 the smallest slice can exclude them. A client that wants documentation can
-include them. Requirement 6 in [section 3](#3-response) already lets a service
+include them. Requirement 7 in [section 3](#3-response) already lets a service
 omit them.
 
 ### C. Non-schema results
