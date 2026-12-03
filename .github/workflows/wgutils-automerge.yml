@@ -1,7 +1,5 @@
 name: Agenda auto-merge
 
-# First, enable branch protections, and in particular ensure the EasyCLA check is required.
-# Then, uncomment the next 3 lines:
 on:
   pull_request_target:
     types: [synchronize, opened, reopened]
@@ -19,12 +17,18 @@ jobs:
     steps:
       # SECURITY: it's critical we do not check out the source pull request!
       - name: Checkout the main branch
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
         with:
           ref: main
+      - run: corepack enable
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: "yarn"
 
       # We need wgutils to be installed
-      - run: yarn install
+      - run: yarn install --immutable
 
       - name: Wait for checks to pass
         env:
