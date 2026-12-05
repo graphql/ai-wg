@@ -15,7 +15,7 @@ importers:
         specifier: ^2.9.0
         version: 2.9.0
       graphql:
-        specifier: ^16.9.0
+        specifier: ^16.14.0
         version: 16.14.0
       openai:
         specifier: ^4.78.0
