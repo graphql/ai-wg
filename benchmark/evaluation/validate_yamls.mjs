@@ -1,27 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import yaml from 'yaml';
-import {
-    buildSchema,
-    parse,
-    validate,
-    TypeInfo,
-    visit,
-    visitWithTypeInfo,
-    getNamedType,
-    isObjectType,
-    isInterfaceType,
-    isUnionType,
-} from 'graphql';
+import { buildSchema, parse, validate, resolveSchemaCoordinate } from 'graphql';
 
-const YAML_DIR = '/workspaces/embedder/evaluation/src/queries/all-schemas';
-const SCHEMA_PATHS = {
-    github: '/workspaces/embedder/evaluation/src/schemas/github/schema.graphql',
-    gitlab: '/workspaces/embedder/evaluation/src/schemas/gitlab/schema.graphql',
-    linear: '/workspaces/embedder/evaluation/src/schemas/linear/schema.graphql',
-    shopify: '/workspaces/embedder/evaluation/src/schemas/shopify/schema.graphql',
-    singapore: '/workspaces/embedder/evaluation/src/schemas/singapore/schema.graphql',
-};
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const YAML_DIR = path.join(ROOT, 'src/queries/all-schemas');
+const SCHEMA_PATHS = Object.fromEntries(
+    ['github', 'gitlab', 'linear', 'shopify', 'singapore'].map((id) => [
+        id,
+        path.join(ROOT, 'src/schemas', id, 'schema.graphql'),
+    ]),
+);
 
 // Previously broken 12 - we'll look at the user's claim
 const PREVIOUSLY_BROKEN_12 = []; // We don't have an explicit list passed; we'll record candidate identifiers if needed.
@@ -34,29 +24,15 @@ for (const [id, p] of Object.entries(SCHEMA_PATHS)) {
     console.error(`  - ${id} loaded`);
 }
 
+// Handles every schema coordinate form the corpus uses: `Type`, `Type.field`,
+// `Type.field(arg:)`, plus input fields and enum values.
 function schemaHasCoordinate(schema, coord) {
-    // coord format: "ParentType.fieldName"
-    const dotIdx = coord.indexOf('.');
-    if (dotIdx === -1) {
-        // bare type
-        return !!schema.getType(coord);
+    try {
+        if (resolveSchemaCoordinate(schema, coord)) return { ok: true };
+        return { ok: false, reason: 'does not resolve in schema' };
+    } catch (e) {
+        return { ok: false, reason: e.message };
     }
-    const typeName = coord.slice(0, dotIdx);
-    const fieldName = coord.slice(dotIdx + 1);
-    const t = schema.getType(typeName);
-    if (!t) return { ok: false, reason: `type "${typeName}" not in schema` };
-    if (isObjectType(t) || isInterfaceType(t)) {
-        const fields = t.getFields();
-        if (!fields[fieldName]) {
-            return { ok: false, reason: `field "${fieldName}" not on type "${typeName}"` };
-        }
-        return { ok: true };
-    }
-    // Could be input object, enum, scalar, union — generally invalid coordinate
-    return {
-        ok: false,
-        reason: `type "${typeName}" is ${t.constructor.name}, cannot have field "${fieldName}"`,
-    };
 }
 
 const files = fs
@@ -165,15 +141,7 @@ for (const file of files) {
             continue;
         }
         const result = schemaHasCoordinate(schema, coord);
-        if (result === true) continue;
-        if (result && result.ok) continue;
-        if (result === false) {
-            miErrs.push(`bare type "${coord}" not in schema`);
-            continue;
-        }
-        if (result && !result.ok) {
-            miErrs.push(`${coord}: ${result.reason}`);
-        }
+        if (!result.ok) miErrs.push(`${coord}: ${result.reason}`);
     }
     if (miErrs.length === 0) {
         mustIncludePassed++;
