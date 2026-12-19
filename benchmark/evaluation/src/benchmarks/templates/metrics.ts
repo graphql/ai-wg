@@ -27,6 +27,11 @@ export interface PerRank {
     rank: number;
     /** Raw cosine similarity at that rank. */
     cos: number;
+    /**
+     * False when the target isn't an indexed member of the space — `rank` is
+     * then a sentinel (N+1) and the entry must be excluded from hit counting.
+     */
+    found: boolean;
 }
 
 /** Per-(query, space) retrieval metrics. A "space" is either fields or types. */
@@ -164,22 +169,24 @@ function computeSpaceMetrics(opts: {
     for (const m of relevant) {
         const rank = rankByCoord.get(m);
         if (rank === undefined) {
-            // Target isn't an indexed member — record sentinel rank = N+1.
-            perRank.push({ coord: m, rank: ranked.length + 1, cos: 0 });
+            // Target isn't an indexed member — sentinel rank = N+1. `found`
+            // keeps it out of hit counting even when K >= N+1 (small spaces,
+            // e.g. the type axis), where the sentinel would satisfy rank <= K.
+            perRank.push({ coord: m, rank: ranked.length + 1, cos: 0, found: false });
             continue;
         }
-        perRank.push({ coord: m, rank, cos: cosByCoord.get(m) ?? 0 });
+        perRank.push({ coord: m, rank, cos: cosByCoord.get(m) ?? 0, found: true });
     }
 
     const recallAtK: Record<number, number> = {};
     for (const K of reportedK) {
         let hits = 0;
-        for (const pr of perRank) if (pr.rank <= K) hits++;
+        for (const pr of perRank) if (pr.found && pr.rank <= K) hits++;
         recallAtK[K] = hits / relevant.length;
     }
 
     let hits = 0;
-    for (const pr of perRank) if (pr.rank <= headlineK) hits++;
+    for (const pr of perRank) if (pr.found && pr.rank <= headlineK) hits++;
 
     const meanCosine =
         perRank.length === 0 ? 0 : perRank.reduce((a, b) => a + b.cos, 0) / perRank.length;
