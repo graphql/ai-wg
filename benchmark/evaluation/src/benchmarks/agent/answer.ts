@@ -86,8 +86,9 @@ export const deepEqual = (a: unknown, b: unknown): boolean =>
 //
 //   • Objects are shape-insensitive: an object collapses to a "record" = the multiset
 //     of scalar leaves reachable WITHOUT crossing a list, PLUS its list-typed
-//     descendants ("slots"). Key names, nesting depth, object wrappers and EXTRA
-//     fields therefore don't matter — only that every expected leaf is present.
+//     descendants ("slots"). Each leaf and slot keeps the key it was found under, so
+//     a value only counts when it sits under the same key name as in the gold answer.
+//     Nesting depth, object wrappers and EXTRA fields don't matter.
 //   • Lists are pagination-tolerant: two lists match when the SMALLER injects into the
 //     larger (bipartite matching), so over- and under-fetch both pass.
 //   • Acceptance is over a SET of expected values (the literal `answer` plus any literal
@@ -98,20 +99,22 @@ export const deepEqual = (a: unknown, b: unknown): boolean =>
 // ─────────────────────────────────────────────────────────────────────────────
 
 type Scalar = string | number | boolean | null;
+type Leaf = { k: string; v: Scalar };
+type Slot = { k: string; c: Canon };
 type Canon =
     | { t: 'scalar'; v: Scalar }
     | { t: 'list'; items: Canon[] }
-    | { t: 'rec'; leaves: Scalar[]; slots: Canon[] };
+    | { t: 'rec'; leaves: Leaf[]; slots: Slot[] };
 
 /** Canonicalize a JSON answer value (see the matcher contract above). */
 function canon(v: unknown): Canon {
     if (v === null || v === undefined) return { t: 'scalar', v: null };
     if (Array.isArray(v)) return { t: 'list', items: v.map(canon) };
     if (typeof v === 'object') {
-        const leaves: Scalar[] = [];
-        const slots: Canon[] = [];
-        for (const child of Object.values(v as Record<string, unknown>))
-            mergeInto(canon(child), leaves, slots);
+        const leaves: Leaf[] = [];
+        const slots: Slot[] = [];
+        for (const [k, child] of Object.entries(v as Record<string, unknown>))
+            mergeInto(k, canon(child), leaves, slots);
         return { t: 'rec', leaves, slots };
     }
     return { t: 'scalar', v: v as Scalar };
@@ -119,12 +122,12 @@ function canon(v: unknown): Canon {
 
 /** Fold a child canon into a parent record: nested records merge their leaves/slots up
  *  (so object wrappers vanish), lists become slots, scalars become leaves. */
-function mergeInto(c: Canon, leaves: Scalar[], slots: Canon[]): void {
+function mergeInto(k: string, c: Canon, leaves: Leaf[], slots: Slot[]): void {
     // Drop `null` leaves: a gold field that is null carries no gradable signal, and a
     // correct answer may simply omit it. (A genuinely-required value is never null.)
     if (c.t === 'scalar') {
-        if (c.v !== null) leaves.push(c.v);
-    } else if (c.t === 'list') slots.push(c);
+        if (c.v !== null) leaves.push({ k, v: c.v });
+    } else if (c.t === 'list') slots.push({ k, c });
     else {
         leaves.push(...c.leaves);
         slots.push(...c.slots);
@@ -135,7 +138,7 @@ function mergeInto(c: Canon, leaves: Scalar[], slots: Canon[]): void {
  *  (no scalar leaves, one slot) to that list — so `{orders:[…]}` and a bare `[…]` match. */
 function simplify(c: Canon): Canon {
     if (c.t === 'rec' && c.leaves.length === 0 && c.slots.length === 1)
-        return simplify(c.slots[0]!);
+        return simplify(c.slots[0]!.c);
     return c;
 }
 
@@ -146,7 +149,7 @@ const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?
  *  strings are canonicalized to a single instant so equivalent serializations of the SAME
  *  moment compare equal (`2024-06-18`, `…T00:00:00Z`, `…T00:00:00.000Z`). Without this, a
  *  correct answer that merely formats a timestamp differently than the gold would fail. */
-function leafKey(v: Scalar): string {
+function scalarKey(v: Scalar): string {
     if (v === null) return 'null';
     if (typeof v === 'string' && ISO_DATE_RE.test(v)) {
         const d = new Date(v);
@@ -155,8 +158,12 @@ function leafKey(v: Scalar): string {
     return `${typeof v}:${String(v)}`;
 }
 
+function leafKey(l: Leaf): string {
+    return `${l.k}=${scalarKey(l.v)}`;
+}
+
 /** Multiset containment: every element of `sub` appears in `sup` with ≥ its multiplicity. */
-function multisetSubset(sub: Scalar[], sup: Scalar[]): boolean {
+function multisetSubset(sub: Leaf[], sup: Leaf[]): boolean {
     const counts = new Map<string, number>();
     for (const v of sup) counts.set(leafKey(v), (counts.get(leafKey(v)) ?? 0) + 1);
     for (const v of sub) {
@@ -202,7 +209,7 @@ function matchCanon(expected: Canon, actual: Canon): boolean {
     // single-field record to a list would spuriously mismatch an extra-field record.
     if (exp.t === 'rec' && act.t === 'list') exp = simplify(exp);
     else if (act.t === 'rec' && exp.t === 'list') act = simplify(act);
-    if (exp.t === 'scalar') return act.t === 'scalar' && leafKey(exp.v) === leafKey(act.v);
+    if (exp.t === 'scalar') return act.t === 'scalar' && scalarKey(exp.v) === scalarKey(act.v);
     if (exp.t === 'list') {
         if (act.t !== 'list') return false;
         // Pagination tolerance: the SMALLER list must inject into the larger, so a
@@ -221,7 +228,7 @@ function matchCanon(expected: Canon, actual: Canon): boolean {
     // exp.t === 'rec'
     if (act.t !== 'rec') return false;
     if (!multisetSubset(exp.leaves, act.leaves)) return false;
-    return injects(exp.slots, act.slots, matchCanon);
+    return injects(exp.slots, act.slots, (e, a) => e.k === a.k && matchCanon(e.c, a.c));
 }
 
 /** Grade a submitted answer against one expected value (content-equal, shape/pagination
