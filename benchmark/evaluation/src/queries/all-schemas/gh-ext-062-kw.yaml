@@ -1,6 +1,6 @@
 id: gh-ext-062-kw
 schemaId: github
-query: recent issue comments
+query: latest comment per issue
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
@@ -10,9 +10,6 @@ operation: |
             nodes {
               createdAt
               body
-              author {
-                __typename
-              }
             }
           }
         }
@@ -24,19 +21,19 @@ targetFields:
   - IssueComment.body
 targetTypes:
   - IssueComment
-  - Issue
   - Comment
+  - Issue
+  - Repository
 mustInclude:
   - Query.repository
   - Repository.issues
   - Issue.comments
   - IssueComment.createdAt
   - IssueComment.body
-  - IssueComment.author
   - Issue.comments(first:)
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.issues(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-062. Recent issue comments ordered by creation timestamp.
+notes: Keyword variant of gh-ext-062.

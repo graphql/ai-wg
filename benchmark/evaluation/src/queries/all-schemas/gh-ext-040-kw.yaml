@@ -1,29 +1,31 @@
 id: gh-ext-040-kw
 schemaId: github
-query: active forks last month
+query: forks sorted latest push
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      forks(first: 10) {
-        __typename
+      forks(first: 10, orderBy: {field: PUSHED_AT, direction: DESC}) {
+        nodes {
+          nameWithOwner
+          pushedAt
+        }
       }
-      pushedAt
-      forkCount
     }
   }
 targetFields:
+  - Repository.nameWithOwner
   - Repository.pushedAt
-  - Repository.forkCount
 targetTypes:
   - Repository
 mustInclude:
   - Query.repository
   - Repository.forks
+  - Repository.nameWithOwner
   - Repository.pushedAt
-  - Repository.forkCount
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.forks(first:)
+  - Repository.forks(orderBy:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-040. Fork repositories ordered by recent push activity.
+notes: Keyword variant of gh-ext-040.

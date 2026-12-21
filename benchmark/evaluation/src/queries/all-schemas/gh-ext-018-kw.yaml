@@ -1,19 +1,28 @@
 id: gh-ext-018-kw
 schemaId: github
-query: pull requests failing required checks
+query: pull requests check status rollup
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
       pullRequests(first: 10) {
         nodes {
+          number
+          title
           statusCheckRollup {
             state
+          }
+          baseRef {
+            branchProtectionRule {
+              requiredStatusCheckContexts
+            }
           }
         }
       }
     }
   }
 targetFields:
+  - PullRequest.number
+  - PullRequest.title
   - StatusCheckRollup.state
   - BranchProtectionRule.requiredStatusCheckContexts
 targetTypes:
@@ -22,12 +31,16 @@ targetTypes:
 mustInclude:
   - Query.repository
   - Repository.pullRequests
+  - PullRequest.number
+  - PullRequest.title
   - PullRequest.statusCheckRollup
   - StatusCheckRollup.state
+  - PullRequest.baseRef
+  - Ref.branchProtectionRule
   - BranchProtectionRule.requiredStatusCheckContexts
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequests(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-018. Cross-reference required status check contexts with the rollup state of PRs.
+notes: Keyword variant of gh-ext-018.

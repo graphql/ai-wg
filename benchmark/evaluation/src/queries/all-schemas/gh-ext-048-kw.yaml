@@ -5,23 +5,24 @@ operation: |
   query {
     viewer {
       followers(first: 10) {
-        __typename
+        nodes {
+          login
+          viewerIsFollowing
+        }
       }
-      isFollowingViewer
-      viewerIsFollowing
     }
   }
 targetFields:
-  - User.isFollowingViewer
+  - User.login
   - User.viewerIsFollowing
 targetTypes:
   - User
 mustInclude:
   - Query.viewer
   - User.followers
-  - User.isFollowingViewer
+  - User.login
   - User.viewerIsFollowing
   - User.followers(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-048. Mutual following relationship between viewer and followers.
+notes: Keyword variant of gh-ext-048.

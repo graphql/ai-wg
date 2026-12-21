@@ -1,27 +1,30 @@
 id: gh-ext-056-kw
 schemaId: github
-query: archived repositories issues search
+query: search repositories archived status
 operation: |
   query {
-    search(query: "example", type: DISCUSSION, first: 10) {
+    search(query: "example", type: REPOSITORY, first: 5) {
       nodes {
-        __typename
+        ... on Repository {
+          nameWithOwner
+          isArchived
+        }
       }
     }
   }
 targetFields:
   - Repository.isArchived
+  - Repository.nameWithOwner
 targetTypes:
   - Repository
-  - Issue
 mustInclude:
   - Query.search
   - SearchResultItemConnection.nodes
   - Repository.isArchived
-  - Issue.repository
+  - Repository.nameWithOwner
   - Query.search(first:)
   - Query.search(query:)
   - Query.search(type:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-056. Use the search type to find issues whose repository is archived.
+notes: Keyword variant of gh-ext-056.

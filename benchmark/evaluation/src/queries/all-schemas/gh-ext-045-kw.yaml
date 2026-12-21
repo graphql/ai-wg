@@ -1,24 +1,31 @@
 id: gh-ext-045-kw
 schemaId: github
-query: pinned repositories descriptions
+query: my pinned repositories descriptions
 operation: |
   query {
     viewer {
       pinnedItems(first: 10) {
-        __typename
+        nodes {
+          ... on Repository {
+            name
+            description
+          }
+        }
       }
     }
   }
 targetFields:
+  - Repository.name
   - Repository.description
 targetTypes:
   - Repository
 mustInclude:
   - Query.viewer
   - User.pinnedItems
-  - PinnableItem
+  - PinnableItemConnection.nodes
+  - Repository.name
   - Repository.description
   - User.pinnedItems(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-045. Pinned items of the viewer and their descriptions.
+notes: Keyword variant of gh-ext-045.

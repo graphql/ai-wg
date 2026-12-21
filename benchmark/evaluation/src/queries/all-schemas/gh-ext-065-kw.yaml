@@ -4,7 +4,7 @@ query: issues closed not planned
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      issues(first: 10) {
+      issues(first: 10, states: [CLOSED]) {
         nodes {
           state
           stateReason
@@ -28,6 +28,7 @@ mustInclude:
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.issues(first:)
+  - Repository.issues(states:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-065. Closed issues whose stateReason is NOT_PLANNED.
+notes: Keyword variant of gh-ext-065.

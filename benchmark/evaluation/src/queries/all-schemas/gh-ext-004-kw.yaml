@@ -1,13 +1,13 @@
 id: gh-ext-004-kw
 schemaId: github
-query: lines added deleted per contributor release
+query: merged prs author additions deletions
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      pullRequests(first: 10) {
+      pullRequests(first: 10, states: [MERGED]) {
         nodes {
           author {
-            __typename
+            login
           }
           additions
           deletions
@@ -17,22 +17,25 @@ operation: |
     }
   }
 targetFields:
+  - Actor.login
   - PullRequest.additions
   - PullRequest.deletions
   - PullRequest.mergedAt
 targetTypes:
   - PullRequest
-  - Release
+  - Actor
 mustInclude:
   - Query.repository
   - Repository.pullRequests
   - PullRequest.author
+  - Actor.login
   - PullRequest.additions
   - PullRequest.deletions
   - PullRequest.mergedAt
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequests(first:)
+  - Repository.pullRequests(states:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-004. Aggregate additions and deletions per author across merged PRs.
+notes: Keyword variant of gh-ext-004.

@@ -9,7 +9,7 @@ operation: |
           packageType
           name
           repository {
-            __typename
+            nameWithOwner
           }
         }
       }
@@ -18,16 +18,19 @@ operation: |
 targetFields:
   - Package.packageType
   - Package.name
+  - Repository.nameWithOwner
 targetTypes:
   - Package
+  - Repository
 mustInclude:
   - Query.organization
   - Organization.packages
   - Package.packageType
   - Package.name
   - Package.repository
+  - Repository.nameWithOwner
   - Organization.packages(first:)
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-095. Org packages grouped by their packageType (registry).
+notes: Keyword variant of gh-ext-095.

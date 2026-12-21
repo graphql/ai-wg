@@ -4,30 +4,39 @@ query: external collaborators private repos
 operation: |
   query {
     organization(login: "octocat") {
-      repositories(first: 10) {
+      repositories(first: 10, privacy: PRIVATE) {
         nodes {
-          isPrivate
-          collaborators(first: 10) {
-            __typename
+          name
+          collaborators(first: 10, affiliation: OUTSIDE) {
+            edges {
+              node {
+                login
+              }
+              permission
+            }
           }
         }
       }
     }
   }
 targetFields:
-  - Repository.isPrivate
+  - Repository.name
   - RepositoryCollaboratorEdge.permission
+  - User.login
 targetTypes:
   - Repository
+  - User
 mustInclude:
   - Query.organization
   - Organization.repositories
-  - Repository.isPrivate
+  - Repository.name
   - Repository.collaborators
   - RepositoryCollaboratorEdge.permission
   - Organization.repositories(first:)
+  - Organization.repositories(privacy:)
   - Query.organization(login:)
   - Repository.collaborators(first:)
+  - Repository.collaborators(affiliation:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-090. Private org repos and their outside collaborator edges.
+notes: Keyword variant of gh-ext-090.

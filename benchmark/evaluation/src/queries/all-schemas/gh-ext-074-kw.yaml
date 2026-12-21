@@ -30,4 +30,4 @@ mustInclude:
   - Repository.discussionCategories(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-074. List discussion categories in a repo.
+notes: Keyword variant of gh-ext-074.

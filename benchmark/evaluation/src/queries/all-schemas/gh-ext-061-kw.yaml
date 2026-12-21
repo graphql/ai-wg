@@ -1,13 +1,13 @@
 id: gh-ext-061-kw
 schemaId: github
-query: wiki enabled repositories pages
+query: org repositories wiki enabled
 operation: |
   query {
     organization(login: "octocat") {
       repositories(first: 10) {
         nodes {
-          hasWikiEnabled
           nameWithOwner
+          hasWikiEnabled
         }
       }
     }
@@ -26,4 +26,4 @@ mustInclude:
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-061. Repositories with wiki enabled; pages count is not in GraphQL.
+notes: Keyword variant of gh-ext-061.

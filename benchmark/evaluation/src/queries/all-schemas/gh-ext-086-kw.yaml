@@ -6,13 +6,15 @@ operation: |
     organization(login: "octocat") {
       teams(first: 10) {
         nodes {
+          name
           parentTeam {
-            __typename
+            name
           }
           childTeams(first: 10) {
-            __typename
+            nodes {
+              name
+            }
           }
-          name
         }
       }
     }
@@ -33,4 +35,4 @@ mustInclude:
   - Team.childTeams(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-086. Team hierarchy via parentTeam and childTeams.
+notes: Keyword variant of gh-ext-086.

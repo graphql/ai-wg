@@ -9,7 +9,11 @@ operation: |
           nodes {
             asCodeOwner
             requestedReviewer {
-              __typename
+              ... on User { login }
+              ... on Bot { login }
+              ... on Mannequin { login }
+              ... on Team { name }
+              ... on EnterpriseTeam { name }
             }
           }
         }
@@ -18,8 +22,18 @@ operation: |
   }
 targetFields:
   - ReviewRequest.asCodeOwner
+  - User.login
+  - Bot.login
+  - Mannequin.login
+  - Team.name
+  - EnterpriseTeam.name
 targetTypes:
   - ReviewRequest
+  - User
+  - Bot
+  - Mannequin
+  - Team
+  - EnterpriseTeam
 mustInclude:
   - Query.repository
   - Repository.pullRequest
@@ -32,4 +46,4 @@ mustInclude:
   - Repository.pullRequest(number:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-019. PR review requests filtered to codeowner-flagged ones.
+notes: Keyword variant of gh-ext-019.

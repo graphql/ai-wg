@@ -1,36 +1,31 @@
 id: gh-ext-011-kw
 schemaId: github
-query: closed unmerged pull requests quarter
+query: pull request lines added deleted
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      pullRequests(first: 10) {
-        nodes {
-          state
-          closed
-          merged
-          closedAt
-        }
+      pullRequest(number: 42) {
+        number
+        additions
+        deletions
       }
     }
   }
 targetFields:
-  - PullRequest.state
-  - PullRequest.closed
-  - PullRequest.merged
-  - PullRequest.closedAt
+  - PullRequest.number
+  - PullRequest.additions
+  - PullRequest.deletions
 targetTypes:
   - PullRequest
 mustInclude:
   - Query.repository
-  - Repository.pullRequests
-  - PullRequest.state
-  - PullRequest.closed
-  - PullRequest.merged
-  - PullRequest.closedAt
+  - Repository.pullRequest
+  - PullRequest.number
+  - PullRequest.additions
+  - PullRequest.deletions
   - Query.repository(name:)
   - Query.repository(owner:)
-  - Repository.pullRequests(first:)
+  - Repository.pullRequest(number:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-011. PRs with state CLOSED that are not merged in a date window.
+notes: Keyword variant of gh-ext-011.

@@ -4,28 +4,37 @@ query: unresolved review threads pull requests
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      pullRequest(number: 1) {
-        reviewThreads(first: 10) {
-          nodes {
-            isResolved
+      pullRequests(first: 10) {
+        nodes {
+          number
+          title
+          reviewThreads(first: 10) {
+            nodes {
+              isResolved
+            }
           }
         }
       }
     }
   }
 targetFields:
+  - PullRequest.number
+  - PullRequest.title
   - PullRequestReviewThread.isResolved
 targetTypes:
+  - PullRequest
   - PullRequestReviewThread
 mustInclude:
   - Query.repository
-  - Repository.pullRequest
+  - Repository.pullRequests
+  - PullRequest.number
+  - PullRequest.title
   - PullRequest.reviewThreads
   - PullRequestReviewThread.isResolved
+  - Repository.pullRequests(first:)
   - PullRequest.reviewThreads(first:)
   - Query.repository(name:)
   - Query.repository(owner:)
-  - Repository.pullRequest(number:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-012. Walk PR review threads and filter the unresolved ones.
+notes: Keyword variant of gh-ext-012.

@@ -1,6 +1,6 @@
 id: gh-ext-033-kw
 schemaId: github
-query: oidc cloud trust repositories
+query: enterprise oidc provider type
 operation: |
   query {
     enterprise(slug: "example") {
@@ -15,6 +15,7 @@ targetFields:
   - OIDCProvider.providerType
 targetTypes:
   - OIDCProvider
+  - Deployment
 mustInclude:
   - Query.enterprise
   - Enterprise.ownerInfo
@@ -23,4 +24,4 @@ mustInclude:
   - Query.enterprise(slug:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-033. Inspect the enterprise OIDC provider configuration.
+notes: Keyword variant of gh-ext-033.

@@ -33,4 +33,4 @@ mustInclude:
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-083. Project items whose content is a PullRequest.
+notes: Keyword variant of gh-ext-083.

@@ -31,4 +31,4 @@ mustInclude:
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-084. Project views with their filter string.
+notes: Keyword variant of gh-ext-084.

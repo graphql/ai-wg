@@ -6,6 +6,7 @@ operation: |
     organization(login: "octocat") {
       repositories(first: 10) {
         nodes {
+          name
           codeOfConduct {
             name
           }
@@ -14,16 +15,19 @@ operation: |
     }
   }
 targetFields:
+  - Repository.name
   - CodeOfConduct.name
 targetTypes:
+  - Repository
   - CodeOfConduct
 mustInclude:
   - Query.organization
   - Organization.repositories
+  - Repository.name
   - Repository.codeOfConduct
   - CodeOfConduct.name
   - Organization.repositories(first:)
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-052. Repositories whose codeOfConduct field is non-null.
+notes: Keyword variant of gh-ext-052.

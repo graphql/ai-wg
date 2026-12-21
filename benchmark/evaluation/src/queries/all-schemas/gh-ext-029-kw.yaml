@@ -4,11 +4,11 @@ query: production deployment history service
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      deployments(first: 10) {
+      deployments(first: 10, environments: ["production"]) {
         nodes {
           environment
           latestStatus {
-            __typename
+            state
           }
           createdAt
         }
@@ -17,21 +17,22 @@ operation: |
   }
 targetFields:
   - Deployment.environment
-  - Environment.name
   - Deployment.createdAt
+  - DeploymentStatus.state
 targetTypes:
   - Deployment
-  - Environment
+  - DeploymentStatus
 mustInclude:
   - Query.repository
   - Repository.deployments
   - Deployment.environment
-  - Environment.name
   - Deployment.latestStatus
+  - DeploymentStatus.state
   - Deployment.createdAt
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.deployments(first:)
+  - Repository.deployments(environments:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-029. Deployment history filtered to production, grouped client-side.
+notes: Keyword variant of gh-ext-029.

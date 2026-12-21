@@ -1,30 +1,46 @@
 id: gh-ext-070-kw
 schemaId: github
-query: vulnerable dependency consumers
+query: active vulnerability alerts repository
 operation: |
   query {
-    securityVulnerabilities(first: 10) {
-      nodes {
-        package {
-          name
+    repository(owner: "owner-1", name: "repo-1") {
+      nameWithOwner
+      vulnerabilityAlerts(first: 10) {
+        nodes {
+          state
+          vulnerableManifestFilename
+          securityVulnerability {
+            package {
+              name
+            }
+            vulnerableVersionRange
+          }
         }
-        vulnerableVersionRange
       }
     }
   }
 targetFields:
+  - Repository.nameWithOwner
+  - RepositoryVulnerabilityAlert.state
+  - RepositoryVulnerabilityAlert.vulnerableManifestFilename
   - SecurityAdvisoryPackage.name
   - SecurityVulnerability.vulnerableVersionRange
 targetTypes:
+  - Repository
+  - RepositoryVulnerabilityAlert
+  - RepositoryVulnerabilityAlertState
   - SecurityAdvisoryPackage
   - SecurityVulnerability
 mustInclude:
-  - Query.securityVulnerabilities
+  - Query.repository
+  - Repository.nameWithOwner
+  - Repository.vulnerabilityAlerts
+  - RepositoryVulnerabilityAlert.state
+  - RepositoryVulnerabilityAlert.vulnerableManifestFilename
+  - RepositoryVulnerabilityAlert.securityVulnerability
   - SecurityVulnerability.package
   - SecurityAdvisoryPackage.name
   - SecurityVulnerability.vulnerableVersionRange
-  - Repository.dependencyGraphManifests
-  - Query.securityVulnerabilities(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-070. Cross-reference security vulnerabilities with repository dependency graph entries.
+notes: Keyword variant of gh-ext-070.

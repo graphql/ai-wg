@@ -1,34 +1,38 @@
 id: gh-ext-073-kw
 schemaId: github
-query: top discussion category upvotes
+query: discussions in category
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      discussions(first: 10) {
+      discussions(first: 10, categoryId: "example-category-id") {
         nodes {
+          title
+          upvoteCount
           category {
             name
           }
-          upvoteCount
         }
       }
     }
   }
 targetFields:
-  - DiscussionCategory.name
+  - Discussion.title
   - Discussion.upvoteCount
+  - DiscussionCategory.name
 targetTypes:
-  - DiscussionCategory
   - Discussion
+  - DiscussionCategory
 mustInclude:
   - Query.repository
   - Repository.discussions
+  - Discussion.title
+  - Discussion.upvoteCount
   - Discussion.category
   - DiscussionCategory.name
-  - Discussion.upvoteCount
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.discussions(first:)
+  - Repository.discussions(categoryId:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-073. Discussions in a category sorted by upvote count.
+notes: Keyword variant of gh-ext-073.

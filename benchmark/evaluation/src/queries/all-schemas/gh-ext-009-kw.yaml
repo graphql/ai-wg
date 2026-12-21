@@ -7,11 +7,14 @@ operation: |
       defaultBranchRef {
         target {
           ... on Commit {
-            history(first: 10) {
-              __typename
-            }
-            signature {
-              isValid
+            history(first: 50) {
+              nodes {
+                oid
+                signature {
+                  isValid
+                  state
+                }
+              }
             }
           }
         }
@@ -20,6 +23,7 @@ operation: |
   }
 targetFields:
   - GitSignature.isValid
+  - GitSignature.state
 targetTypes:
   - GitSignature
   - Commit
@@ -30,9 +34,10 @@ mustInclude:
   - Commit.history
   - Commit.signature
   - GitSignature.isValid
+  - GitSignature.state
   - Commit.history(first:)
   - Query.repository(name:)
   - Query.repository(owner:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-009. Walk recent commits on main and check their signature verification.
+notes: Keyword variant of gh-ext-009.

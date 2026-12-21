@@ -1,17 +1,17 @@
 id: gh-ext-025-kw
 schemaId: github
-query: re-run workflow successes
+query: latest commit check suite results run numbers
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      object {
+      object(expression: "HEAD") {
         ... on Commit {
           checkSuites(first: 10) {
             nodes {
+              conclusion
               workflowRun {
                 runNumber
               }
-              conclusion
             }
           }
         }
@@ -35,6 +35,7 @@ mustInclude:
   - Commit.checkSuites(first:)
   - Query.repository(name:)
   - Query.repository(owner:)
+  - Repository.object(expression:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-025. Detect runs that conclude SUCCESS after a re-run by inspecting run numbers and conclusions.
+notes: Keyword variant of gh-ext-025.

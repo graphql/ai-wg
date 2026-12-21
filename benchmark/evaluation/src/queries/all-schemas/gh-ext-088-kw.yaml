@@ -1,6 +1,6 @@
 id: gh-ext-088-kw
 schemaId: github
-query: team admin repositories
+query: team repository access permissions
 operation: |
   query {
     organization(login: "octocat") {
@@ -8,6 +8,9 @@ operation: |
         repositories(first: 10) {
           edges {
             permission
+            node {
+              name
+            }
           }
         }
       }
@@ -15,6 +18,7 @@ operation: |
   }
 targetFields:
   - TeamRepositoryEdge.permission
+  - Repository.name
 targetTypes:
   - Team
 mustInclude:
@@ -23,9 +27,11 @@ mustInclude:
   - Team.repositories
   - TeamRepositoryConnection.edges
   - TeamRepositoryEdge.permission
+  - TeamRepositoryEdge.node
+  - Repository.name
   - Organization.team(slug:)
   - Query.organization(login:)
   - Team.repositories(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-088. Team-repository edges with their permission level.
+notes: Keyword variant of gh-ext-088.

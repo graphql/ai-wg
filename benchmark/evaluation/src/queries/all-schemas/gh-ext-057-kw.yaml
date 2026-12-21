@@ -31,18 +31,18 @@ notes: Keyword variant of gh-ext-057.
 answerSchema:
   type: object
   properties:
-    starCount:
-      type: integer
+    stargazerCount:
+      type: number
     forkCount:
-      type: integer
+      type: number
     isFork:
       type: boolean
   required:
-    - starCount
+    - stargazerCount
     - forkCount
     - isFork
   additionalProperties: false
 answer:
-  starCount: 102
+  stargazerCount: 102
   forkCount: 225
   isFork: false

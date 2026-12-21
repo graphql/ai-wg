@@ -24,4 +24,4 @@ mustInclude:
   - Query.enterprise(slug:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-093. Enterprise billing info with licensable user counts.
+notes: Keyword variant of gh-ext-093.

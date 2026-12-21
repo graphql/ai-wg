@@ -1,12 +1,14 @@
 id: gh-ext-022-kw
 schemaId: github
-query: last successful production deploy run
+query: deployments environment state latest status
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      deployments(first: 10) {
+      deployments(first: 5) {
         nodes {
           environment
+          state
+          createdAt
           latestStatus {
             state
             createdAt
@@ -17,6 +19,8 @@ operation: |
   }
 targetFields:
   - Deployment.environment
+  - Deployment.state
+  - Deployment.createdAt
   - DeploymentStatus.state
   - DeploymentStatus.createdAt
 targetTypes:
@@ -26,6 +30,8 @@ mustInclude:
   - Query.repository
   - Repository.deployments
   - Deployment.environment
+  - Deployment.state
+  - Deployment.createdAt
   - Deployment.latestStatus
   - DeploymentStatus.state
   - DeploymentStatus.createdAt
@@ -34,4 +40,4 @@ mustInclude:
   - Repository.deployments(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-022. Filter recent deployments to production environment with SUCCESS status.
+notes: Keyword variant of gh-ext-022.

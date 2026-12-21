@@ -9,7 +9,11 @@ operation: |
           filename
           dependenciesCount
           dependencies(first: 10) {
-            __typename
+            nodes {
+              packageName
+              packageManager
+              requirements
+            }
           }
         }
       }
@@ -18,8 +22,12 @@ operation: |
 targetFields:
   - DependencyGraphManifest.filename
   - DependencyGraphManifest.dependenciesCount
+  - DependencyGraphDependency.packageName
+  - DependencyGraphDependency.packageManager
+  - DependencyGraphDependency.requirements
 targetTypes:
   - DependencyGraphManifest
+  - DependencyGraphDependency
   - Repository
 mustInclude:
   - Query.repository
@@ -28,9 +36,12 @@ mustInclude:
   - DependencyGraphManifest.dependenciesCount
   - DependencyGraphManifest.dependencies
   - DependencyGraphManifest.dependencies(first:)
+  - DependencyGraphDependency.packageName
+  - DependencyGraphDependency.packageManager
+  - DependencyGraphDependency.requirements
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.dependencyGraphManifests(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-069. List dependency graph manifests with their dependencies.
+notes: Keyword variant of gh-ext-069.

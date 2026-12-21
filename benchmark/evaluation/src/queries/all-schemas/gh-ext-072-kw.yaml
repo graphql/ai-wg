@@ -4,12 +4,11 @@ query: answered discussions repository
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      discussions(first: 10) {
+      discussions(first: 10, answered: true) {
         nodes {
+          number
+          title
           isAnswered
-          answer {
-            __typename
-          }
         }
       }
     }
@@ -22,11 +21,13 @@ targetTypes:
 mustInclude:
   - Query.repository
   - Repository.discussions
+  - Discussion.number
+  - Discussion.title
   - Discussion.isAnswered
-  - Discussion.answer
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.discussions(first:)
+  - Repository.discussions(answered:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-072. Discussions filtered to those that have an answer.
+notes: Keyword variant of gh-ext-072.

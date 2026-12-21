@@ -19,6 +19,7 @@ targetFields:
   - Commit.oid
 targetTypes:
   - Commit
+  - Repository
 mustInclude:
   - Query.repository
   - Repository.defaultBranchRef
@@ -29,4 +30,4 @@ mustInclude:
   - Query.repository(owner:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-002. Most recent commit on the repository plus its changed files count.
+notes: Keyword variant of gh-ext-002.

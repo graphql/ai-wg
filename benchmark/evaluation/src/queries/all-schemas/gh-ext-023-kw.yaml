@@ -1,17 +1,20 @@
 id: gh-ext-023-kw
 schemaId: github
-query: slowest actions jobs latest run
+query: check run timings latest commit
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      object {
-        ... on Commit {
-          checkSuites(first: 10) {
-            nodes {
-              checkRuns(first: 10) {
-                nodes {
-                  startedAt
-                  completedAt
+      defaultBranchRef {
+        target {
+          ... on Commit {
+            checkSuites(first: 10) {
+              nodes {
+                checkRuns(first: 10) {
+                  nodes {
+                    name
+                    startedAt
+                    completedAt
+                  }
                 }
               }
             }
@@ -21,15 +24,18 @@ operation: |
     }
   }
 targetFields:
+  - CheckRun.name
   - CheckRun.startedAt
   - CheckRun.completedAt
 targetTypes:
   - CheckRun
 mustInclude:
   - Query.repository
-  - Repository.object
+  - Repository.defaultBranchRef
+  - Ref.target
   - Commit.checkSuites
   - CheckSuite.checkRuns
+  - CheckRun.name
   - CheckRun.startedAt
   - CheckRun.completedAt
   - CheckSuite.checkRuns(first:)
@@ -38,4 +44,4 @@ mustInclude:
   - Query.repository(owner:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-023. Inspect check runs on the latest commit and compare start to completion durations.
+notes: Keyword variant of gh-ext-023.

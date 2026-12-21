@@ -25,4 +25,4 @@ mustInclude:
   - Query.repository(owner:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-051. Funding links configured on the repo.
+notes: Keyword variant of gh-ext-051.

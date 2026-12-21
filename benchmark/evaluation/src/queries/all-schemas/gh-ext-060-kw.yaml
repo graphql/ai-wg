@@ -25,4 +25,4 @@ mustInclude:
   - User.repositories(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-060. Disk usage per repository for the viewer.
+notes: Keyword variant of gh-ext-060.

@@ -1,6 +1,6 @@
 id: gh-ext-071-kw
 schemaId: github
-query: repository topics tags
+query: topics on my repositories
 operation: |
   query {
     viewer {
@@ -21,8 +21,6 @@ targetFields:
   - Topic.name
 targetTypes:
   - Topic
-  - Repository
-  - Tag
 mustInclude:
   - Query.viewer
   - User.repositories
@@ -33,4 +31,4 @@ mustInclude:
   - User.repositories(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-071. Repository topics per repo for the viewer.
+notes: Keyword variant of gh-ext-071.
