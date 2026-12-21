@@ -19,6 +19,7 @@ structural fixes (`te-*`) → the consolidated `slicer`.
 | [TE](#te--token-efficient)                                  | PTV + prune dead weight + fix structural recall holes       | **`te-rootfix` = 89.6 %**       |
 | [Slicer](#slicer--the-consolidated-champion)                | the whole winning pipeline in one code path                 | **`slicer` = champion**         |
 | [Unified](#unified--one-space-for-everything)               | one greedy pass over fields+args+inputs+enums together      | experimental                    |
+| [Lexical](#lexical--no-embeddings)                          | BM25 over names + descriptions, no embeddings at all        | **72.5 % @ 4.0k**, no API key   |
 
 Tags: ⭐ current champion · 🎯 historical target/baseline · 🧪 experiment / config-sweep · 📦 archived (in `.archive/strategies/`)
 
@@ -228,6 +229,22 @@ precise render.
 | strategy     | note                                                                                                                                                                                                                               |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `te-unified` | parses the SDL for arg/input/enum structure; seeds from root fields + the top relevant types; budget = 1500 members. Admitting a field enqueues its args + return-type members; admitting an arg enqueues its input type's fields. |
+
+---
+
+## Lexical — no embeddings
+
+**TLDR:** 🧪 the control for "do we need embeddings at all?". BM25 over each field's name, parent
+type, return type, argument names and description (camelCase split, light stemming). The top
+types become anchors and get their scalar fields; every selected type is joined to the query root
+by the cheapest path, where edges that match the question cost less. Args, input fields and enum
+values are picked lexically and returned as `selectedMembers`, so the render never reads a cosine.
+
+Runs with no embedding provider: `pnpm eval strategies --strategy lexical-bm25 --model none`.
+
+| strategy       | note                                                                                                                                    |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `lexical-bm25` | 72.5 % @ 4.0k tokens mean. Raising `typesTopK`/`seedFieldsTopK` trades tokens for recall: 77.2 % @ 5.4k (20/50), 80.0 % @ 6.6k (30/60). |
 
 ---
 
