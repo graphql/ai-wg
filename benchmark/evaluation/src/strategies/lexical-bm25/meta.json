@@ -1,0 +1,23 @@
+{
+    "id": "lexical-bm25",
+    "name": "Lexical BM25 (no embeddings)",
+    "description": "Scores every field with BM25 over its name, parent type, return type, argument names and description, with camelCase splitting and light stemming. The best-scoring types become anchors and get their scalar fields plus any lexically relevant field; every selected type is joined to the query root by the cheapest path, where edges that match the question cost less, and interface/union hops are allowed for small abstract types. Arguments, input fields and enum values are chosen lexically and returned as selectedMembers. Uses no embeddings, so it runs with --model none.",
+    "defaultConfig": {
+        "k1": 1.2,
+        "b": 0.75,
+        "nameWeight": 3,
+        "parentWeight": 1,
+        "returnWeight": 1,
+        "argWeight": 1,
+        "descWeight": 1,
+        "typesTopK": 12,
+        "seedFieldsTopK": 30,
+        "fieldFloor": 0.35,
+        "scalarsPerAnchor": 40,
+        "scalarsPerChild": 6,
+        "pathsPerType": 2,
+        "pathRelevanceDiscount": 0.8,
+        "maxHopFanout": 12,
+        "memberFloor": 0.3
+    }
+}

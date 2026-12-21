@@ -1,0 +1,8 @@
+{
+    "id": "none",
+    "name": "No embeddings",
+    "description": "Zero vectors, no API calls. Only meaningful for strategies that don't use embeddings (e.g. lexical-bm25).",
+    "provider": "none",
+    "modelName": "none",
+    "dims": 1
+}

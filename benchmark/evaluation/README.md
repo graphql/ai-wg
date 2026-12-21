@@ -14,13 +14,13 @@ them head-to-head on a fixed 816-query corpus across 5 schemas, with determinist
 It works by **isolating one variable at a time.** Each benchmark holds everything else fixed and
 varies a single axis, so a result is attributable to that axis alone:
 
-| `pnpm eval <x>`          | what it varies                        | what it measures           | family                 | detail                                                                               |
-| ------------------------ | ------------------------------------- | -------------------------- | ---------------------- | ------------------------------------------------------------------------------------ |
-| **models**               | the **embedding model**               | retrieval recall@K         | semantic search        | [`src/benchmarks/models/README.md`](src/benchmarks/models/README.md)                 |
-| **templates**            | the text embedded **per field**       | field recall@K             | semantic search        | [`src/benchmarks/templates/README.md`](src/benchmarks/templates/README.md)           |
-| **type-templates**       | the text embedded **per type**        | type recall@K              | semantic search        | [`src/benchmarks/type-templates/README.md`](src/benchmarks/type-templates/README.md) |
-| **strategies** (default) | the **selection / slicing algorithm** | **perfect %** + token cost | semantic search        | [`docs/strategies.md`](docs/strategies.md)                                           |
-| **agent**                | **chat model × strategy × prompt**    | **success %** + cost       | semantic search        | [`docs/agent-benchmark-design.md`](docs/agent-benchmark-design.md)                   |
+| `pnpm eval <x>`          | what it varies                        | what it measures           | family          | detail                                                                               |
+| ------------------------ | ------------------------------------- | -------------------------- | --------------- | ------------------------------------------------------------------------------------ |
+| **models**               | the **embedding model**               | retrieval recall@K         | semantic search | [`src/benchmarks/models/README.md`](src/benchmarks/models/README.md)                 |
+| **templates**            | the text embedded **per field**       | field recall@K             | semantic search | [`src/benchmarks/templates/README.md`](src/benchmarks/templates/README.md)           |
+| **type-templates**       | the text embedded **per type**        | type recall@K              | semantic search | [`src/benchmarks/type-templates/README.md`](src/benchmarks/type-templates/README.md) |
+| **strategies** (default) | the **selection / slicing algorithm** | **perfect %** + token cost | semantic search | [`docs/strategies.md`](docs/strategies.md)                                           |
+| **agent**                | **chat model × strategy × prompt**    | **success %** + cost       | semantic search | [`docs/agent-benchmark-design.md`](docs/agent-benchmark-design.md)                   |
 
 The first four are the **offline semantic-search stack** — pure, deterministic retrieval scored
 against a known-good field set. The fifth is the **agentic** counterpart — a chat model searches the
@@ -44,18 +44,18 @@ live file. Snapshot below:
 Structural "rootfix" work lifted perfect recall from a long-standing **77.1 %** baseline to **~92 %**
 while _cutting_ mean tokens ~35 %. Three operating points off the current board:
 
-| strategy          | role                                | perfect % | mean tokens |
-| ----------------- | ----------------------------------- | --------: | ----------: |
+| strategy          | role                                        | perfect % | mean tokens |
+| ----------------- | ------------------------------------------- | --------: | ----------: |
 | `te-rfl-gl80`     | Pareto leader (top recall _and_ low tokens) |    92.6 % |       12.4k |
-| `slicer`          | consolidated production path        |    90.2 % |       11.1k |
-| `te-rfx-conncomp` | max structural closure              |    92.3 % |       19.0k |
+| `slicer`          | consolidated production path                |    90.2 % |       11.1k |
+| `te-rfx-conncomp` | max structural closure                      |    92.3 % |       19.0k |
 
 `te-rfl-gl80` now tops both axes — it dominates `te-rfx-conncomp`'s recall at ~⅔ the tokens. Recall
 stratifies sharply by schema (github hardest ~86 %, gitlab/linear ~96–98 %, singapore 100 %).
 
 ### Agentic search — `runs/current/agent/results.md` (full bench, 2026-06-13)
 
-| chat model     | strategy / prompt | rows    | success % | [95 % CI]        | $/session |
+| chat model     | strategy / prompt |    rows | success % | [95 % CI]        | $/session |
 | -------------- | ----------------- | ------: | --------: | :--------------- | --------: |
 | `gpt-4-1-mini` | slicer / default  | 408/408 |    85.0 % | [81.3 %, 88.2 %] |    $0.012 |
 
@@ -186,6 +186,7 @@ export OPENAI_API_KEY=sk-...        # warms the embedding cache (the search benc
 # --- semantic-search benchmarks (no chat-model cost) ---
 pnpm eval                                 # the strategies benchmark (default)
 pnpm eval strategies --strategy slicer    # just one strategy
+pnpm eval strategies --strategy lexical-bm25 --model none   # no embeddings, no API key needed
 pnpm eval models                          # embedding-model benchmark (also: templates, type-templates)
 pnpm eval --list                          # list strategies / schemas / queries / models / agent models / prompts
 pnpm eval --schema github -j 8            # filter by schema, 8 worker threads

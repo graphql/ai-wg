@@ -305,7 +305,7 @@ export interface ModelDef {
     id: string;
     name: string;
     description: string;
-    provider: 'openai' | 'http';
+    provider: 'openai' | 'http' | 'none';
     modelName: string; // e.g. 'text-embedding-3-small' (openai) or HF id (http)
     dims: number; // e.g. 1536
     costPerMillionTokens?: number;

@@ -286,7 +286,8 @@ Usage: pnpm eval [<benchmark>] [options]
   --strategy <ids>        comma-separated strategy ids
   --template <ids>        comma-separated field template ids (templates benchmark)
   --type-template <ids>   comma-separated type template ids (type-templates benchmark)
-  --model <ids>           comma-separated model ids (models benchmark)
+  --model <ids>           comma-separated model ids (models benchmark); a single id
+                          for strategies (default: openai-3-small, 'none' = no embeddings)
   --category <ids>        comma-separated category ids
   --query <ids>           comma-separated query ids
   --concurrency, -j <N>   worker thread count (default: floor(os.cpus().length / 2) - 1; agent default: 4)
@@ -438,6 +439,13 @@ async function main(): Promise<void> {
 
     // strategies benchmark.
     const setup = resolveDefaultSetup(models, templates, typeTemplates);
+    if (args.modelIds) {
+        if (args.modelIds.size !== 1) throw new Error('strategies takes a single --model.');
+        const [id] = args.modelIds;
+        const model = models.find((m) => m.id === id);
+        if (!model) throw new Error(`Model '${id}' not found in src/models/`);
+        setup.model = model;
+    }
 
     const useSchemas = args.schemaIds ? schemas.filter((s) => args.schemaIds!.has(s.id)) : schemas;
     const useStrategies = args.strategyIds
@@ -660,7 +668,9 @@ async function runModels(
     const typeTemplate = resolveDefaultTypeTemplate(typeTemplates);
 
     const useSchemas = args.schemaIds ? schemas.filter((s) => args.schemaIds!.has(s.id)) : schemas;
-    const useModels = args.modelIds ? models.filter((m) => args.modelIds!.has(m.id)) : models;
+    const useModels = args.modelIds
+        ? models.filter((m) => args.modelIds!.has(m.id))
+        : models.filter((m) => m.provider !== 'none');
     const useCategories = args.categoryIds
         ? categories.filter((c) => args.categoryIds!.has(c.id))
         : categories;
