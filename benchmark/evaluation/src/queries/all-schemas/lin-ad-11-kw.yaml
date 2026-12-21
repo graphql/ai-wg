@@ -3,11 +3,12 @@ schemaId: linear
 query: git automation state events team
 operation: |
   query {
-    team(id: "<id>") {
+    team(id: "team-engineering") {
       gitAutomationStates(first: 10) {
         nodes {
           state {
             id
+            name
           }
           event
         }
@@ -16,16 +17,19 @@ operation: |
   }
 targetFields:
   - GitAutomationState.event
+  - WorkflowState.name
 targetTypes:
   - GitAutomationState
   - Team
+  - WorkflowState
 mustInclude:
   - Query.team
   - Team.gitAutomationStates
   - GitAutomationState.state
   - GitAutomationState.event
+  - WorkflowState.name
   - Query.team(id:)
   - Team.gitAutomationStates(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-11. Git automation rules per team.
+notes: Keyword variant of lin-ad-11.

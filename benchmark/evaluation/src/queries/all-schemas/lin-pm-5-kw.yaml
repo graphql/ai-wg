@@ -3,28 +3,21 @@ schemaId: linear
 query: milestone completion progress issues
 operation: |
   query {
-    projectMilestone(id: "<id>") {
-      issues(first: 10) {
-        nodes {
-          state {
-            id
-          }
-          completedAt
-        }
-      }
+    projectMilestone(id: "milestone-v2-beta") {
+      progress
+      status
     }
   }
 targetFields:
-  - Issue.completedAt
+  - ProjectMilestone.progress
+  - ProjectMilestone.status
 targetTypes:
-  - Issue
+  - ProjectMilestone
 mustInclude:
   - Query.projectMilestone
-  - ProjectMilestone.issues
-  - Issue.state
-  - Issue.completedAt
-  - ProjectMilestone.issues(first:)
+  - ProjectMilestone.progress
+  - ProjectMilestone.status
   - Query.projectMilestone(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-5. Per-milestone completion progress.
+notes: Keyword variant of lin-pm-5.

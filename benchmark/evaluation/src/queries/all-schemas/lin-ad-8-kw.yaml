@@ -26,4 +26,4 @@ mustInclude:
   - Query.organizationInvites(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-8. Pending invite cleanup.
+notes: Keyword variant of lin-ad-8.

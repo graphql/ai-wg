@@ -7,16 +7,24 @@ operation: |
       users(first: 10) {
         nodes {
           id
+          name
+          email
         }
       }
       teams(first: 10) {
         nodes {
           id
+          name
+          key
         }
       }
     }
   }
-targetFields: []
+targetFields:
+  - User.name
+  - User.email
+  - Team.name
+  - Team.key
 targetTypes:
   - Organization
 mustInclude:
@@ -25,6 +33,10 @@ mustInclude:
   - Organization.teams
   - Organization.teams(first:)
   - Organization.users(first:)
+  - User.name
+  - User.email
+  - Team.name
+  - Team.key
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-10. Org structure snapshot.
+notes: Keyword variant of lin-em-10.

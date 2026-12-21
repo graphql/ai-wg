@@ -1,29 +1,28 @@
 id: lin-em-15-kw
 schemaId: linear
-query: top issue creators quarter
+query: top issue creators all time
 operation: |
   query {
     users(first: 10) {
       nodes {
-        assignedIssues(first: 10) {
-          nodes {
-            id
-          }
-        }
+        name
+        displayName
         createdIssueCount
       }
     }
   }
 targetFields:
+  - User.name
+  - User.displayName
   - User.createdIssueCount
 targetTypes:
   - User
 mustInclude:
   - Query.users
-  - User.assignedIssues
+  - User.name
+  - User.displayName
   - User.createdIssueCount
   - Query.users(first:)
-  - User.assignedIssues(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-15. Issue creation volume per user.
+notes: Keyword variant of lin-em-15.

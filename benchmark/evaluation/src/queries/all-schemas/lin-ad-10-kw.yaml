@@ -6,20 +6,20 @@ operation: |
     organization {
       samlEnabled
       scimEnabled
-      allowedAuthServices
+      authSettings
     }
   }
 targetFields:
   - Organization.samlEnabled
   - Organization.scimEnabled
-  - Organization.allowedAuthServices
+  - Organization.authSettings
 targetTypes:
   - Organization
 mustInclude:
   - Query.organization
   - Organization.samlEnabled
   - Organization.scimEnabled
-  - Organization.allowedAuthServices
+  - Organization.authSettings
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-10. SSO/SCIM/auth config audit.
+notes: Keyword variant of lin-ad-10.

@@ -1,13 +1,19 @@
 id: lin-tl-12-kw
 schemaId: linear
-query: issue templates team
+query: my teams templates entity type
 operation: |
   query {
-    templates {
-      name
-      type
-      team {
-        id
+    viewer {
+      teams {
+        nodes {
+          name
+          templates {
+            nodes {
+              name
+              type
+            }
+          }
+        }
       }
     }
   }
@@ -17,10 +23,11 @@ targetFields:
 targetTypes:
   - Template
 mustInclude:
-  - Query.templates
+  - Query.viewer
+  - User.teams
+  - Team.templates
   - Template.name
   - Template.type
-  - Template.team
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-12. Template inventory.
+notes: Keyword variant of lin-tl-12.

@@ -3,28 +3,28 @@ schemaId: linear
 query: my recent comments issues
 operation: |
   query {
-    comments(first: 10) {
+    comments(first: 10, filter: { user: { isMe: { eq: true } }, issue: { null: false } }) {
       nodes {
-        user {
-          id
-        }
         body
+        createdAt
         issue {
-          id
+          title
         }
       }
     }
   }
 targetFields:
   - Comment.body
+  - Comment.createdAt
 targetTypes:
   - Comment
 mustInclude:
   - Query.comments
-  - Comment.user
   - Comment.body
+  - Comment.createdAt
   - Comment.issue
   - Query.comments(first:)
+  - Query.comments(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-6. My recent comment activity across issues.
+notes: Keyword variant of lin-ic-6.

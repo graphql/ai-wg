@@ -3,29 +3,32 @@ schemaId: linear
 query: cycle spillover uncompleted issues carry over
 operation: |
   query {
-    team(id: "<id>") {
-      cycles(first: 10) {
+    team(id: "team-engineering") {
+      cycles {
         nodes {
+          id
           uncompletedIssuesUponClose(first: 10) {
             nodes {
               id
+              title
             }
           }
         }
       }
     }
   }
-targetFields: []
+targetFields:
+  - Issue.title
 targetTypes:
   - Team
   - Cycle
+  - Issue
 mustInclude:
   - Query.team
   - Team.cycles
   - Cycle.uncompletedIssuesUponClose
   - Cycle.uncompletedIssuesUponClose(first:)
   - Query.team(id:)
-  - Team.cycles(first:)
 mustExclude:
   - Mutation
-notes: "Keyword variant of lin-tl-6. Spill-over analysis: issues left over after a cycle closes."
+notes: "Keyword variant of lin-tl-6."

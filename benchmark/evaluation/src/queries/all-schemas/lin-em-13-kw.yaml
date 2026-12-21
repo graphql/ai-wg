@@ -1,29 +1,31 @@
 id: lin-em-13-kw
 schemaId: linear
-query: initiative owner target date status
+query: active initiatives owner target date
 operation: |
   query {
-    initiatives(first: 10) {
+    initiatives(first: 10, filter: { status: { eq: "Active" } }) {
       nodes {
+        name
         owner {
           id
+          name
         }
         targetDate
-        status
       }
     }
   }
 targetFields:
   - Initiative.targetDate
-  - Initiative.status
+  - Initiative.name
 targetTypes:
   - Initiative
 mustInclude:
   - Query.initiatives
   - Initiative.owner
   - Initiative.targetDate
-  - Initiative.status
+  - Initiative.name
   - Query.initiatives(first:)
+  - Query.initiatives(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-13. Initiative owners and timelines.
+notes: Keyword variant of lin-em-13.

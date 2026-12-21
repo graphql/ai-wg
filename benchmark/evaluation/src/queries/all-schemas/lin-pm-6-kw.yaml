@@ -5,26 +5,21 @@ operation: |
   query {
     releaseNotes(first: 10) {
       nodes {
-        lastRelease {
-          id
-        }
-        documentContent {
-          id
-        }
-        generationStatus
+        title
+        createdAt
       }
     }
   }
 targetFields:
-  - ReleaseNote.generationStatus
+  - ReleaseNote.title
+  - ReleaseNote.createdAt
 targetTypes:
   - ReleaseNote
 mustInclude:
   - Query.releaseNotes
-  - ReleaseNote.lastRelease
-  - ReleaseNote.documentContent
-  - ReleaseNote.generationStatus
+  - ReleaseNote.title
+  - ReleaseNote.createdAt
   - Query.releaseNotes(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-6. Drafted release notes review.
+notes: Keyword variant of lin-pm-6.

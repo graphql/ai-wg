@@ -3,29 +3,21 @@ schemaId: linear
 query: initiative on track target date projects
 operation: |
   query {
-    initiative(id: "<id>") {
+    initiative(id: "initiative-security-hardening") {
       targetDate
-      projects(first: 10) {
-        nodes {
-          status {
-            id
-          }
-        }
-      }
+      health
     }
   }
 targetFields:
   - Initiative.targetDate
+  - Initiative.health
 targetTypes:
   - Initiative
-  - Project
 mustInclude:
   - Query.initiative
   - Initiative.targetDate
-  - Initiative.projects
-  - Project.status
-  - Initiative.projects(first:)
+  - Initiative.health
   - Query.initiative(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-8. Initiative health surfaced via its constituent projects.
+notes: Keyword variant of lin-pm-8.

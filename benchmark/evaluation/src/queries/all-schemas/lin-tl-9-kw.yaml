@@ -1,14 +1,11 @@
 id: lin-tl-9-kw
 schemaId: linear
-query: backlog priority estimate breakdown
+query: team issues priority estimate values
 operation: |
   query {
-    team(id: "<id>") {
-      issues(first: 10) {
+    team(id: "team-t1") {
+      issues(first: 50) {
         nodes {
-          state {
-            id
-          }
           priority
           estimate
         }
@@ -23,11 +20,10 @@ targetTypes:
 mustInclude:
   - Query.team
   - Team.issues
-  - Issue.state
   - Issue.priority
   - Issue.estimate
   - Query.team(id:)
   - Team.issues(first:)
 mustExclude:
   - Mutation
-notes: "Keyword variant of lin-tl-9. Backlog grooming: triaged / todo issues that need refinement."
+notes: "Keyword variant of lin-tl-9."

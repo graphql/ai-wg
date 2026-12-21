@@ -3,12 +3,13 @@ schemaId: linear
 query: issue relations linked duplicates blocks
 operation: |
   query {
-    issue(id: "<id>") {
+    issue(id: "ENG-200") {
       relations(first: 10) {
         nodes {
           type
           relatedIssue {
-            id
+            identifier
+            title
           }
         }
       }
@@ -16,6 +17,8 @@ operation: |
   }
 targetFields:
   - IssueRelation.type
+  - Issue.identifier
+  - Issue.title
 targetTypes:
   - IssueRelation
   - Issue
@@ -26,6 +29,8 @@ mustInclude:
   - IssueRelation.relatedIssue
   - Issue.relations(first:)
   - Query.issue(id:)
+  - Issue.identifier
+  - Issue.title
 mustExclude:
   - Mutation
-notes: "Keyword variant of lin-ic-24. Issue relationships (duplicates, blocks)."
+notes: "Keyword variant of lin-ic-24."

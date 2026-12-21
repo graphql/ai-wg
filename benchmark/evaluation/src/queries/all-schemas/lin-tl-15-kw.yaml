@@ -1,22 +1,16 @@
 id: lin-tl-15-kw
 schemaId: linear
-query: team next cycle starts ends
+query: team active cycle start end dates
 operation: |
   query {
-    team(id: "<id>") {
-      cycles(first: 10) {
-        nodes {
-          isActive
-          isNext
-          startsAt
-          endsAt
-        }
+    team(id: "team-engineering") {
+      activeCycle {
+        startsAt
+        endsAt
       }
     }
   }
 targetFields:
-  - Cycle.isActive
-  - Cycle.isNext
   - Cycle.startsAt
   - Cycle.endsAt
 targetTypes:
@@ -24,13 +18,10 @@ targetTypes:
   - Team
 mustInclude:
   - Query.team
-  - Team.cycles
-  - Cycle.isActive
-  - Cycle.isNext
+  - Team.activeCycle
   - Cycle.startsAt
   - Cycle.endsAt
   - Query.team(id:)
-  - Team.cycles(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-15. Active vs. upcoming cycles for a team.
+notes: Keyword variant of lin-tl-15.

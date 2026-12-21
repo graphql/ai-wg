@@ -1,33 +1,32 @@
 id: lin-pm-2-kw
 schemaId: linear
-query: releases upcoming issues target date
+query: releases included issues
 operation: |
   query {
     releases(first: 10) {
       nodes {
-        targetDate
+        name
         issues(first: 10) {
           nodes {
             id
+            title
           }
-        }
-        stage {
-          id
         }
       }
     }
   }
 targetFields:
-  - Release.targetDate
+  - Release.name
+  - Issue.title
 targetTypes:
   - Release
+  - Issue
 mustInclude:
   - Query.releases
-  - Release.targetDate
+  - Release.name
   - Release.issues
-  - Release.stage
   - Query.releases(first:)
   - Release.issues(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-2. Upcoming releases with their associated issues.
+notes: Keyword variant of lin-pm-2.

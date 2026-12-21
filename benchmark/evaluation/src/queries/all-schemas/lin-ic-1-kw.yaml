@@ -6,24 +6,31 @@ operation: |
     viewer {
       assignedIssues(first: 10) {
         nodes {
-          state {
-            id
-          }
+          identifier
+          title
           priority
+          state {
+            name
+          }
         }
       }
     }
   }
 targetFields:
+  - Issue.identifier
+  - Issue.title
   - Issue.priority
 targetTypes:
   - Issue
 mustInclude:
   - Query.viewer
   - User.assignedIssues
-  - Issue.state
+  - Issue.identifier
+  - Issue.title
   - Issue.priority
+  - Issue.state
+  - WorkflowState.name
   - User.assignedIssues(first:)
 mustExclude:
   - Mutation
-notes: "Keyword variant of lin-ic-1. Classic \"my open issues\" view."
+notes: "Keyword variant of lin-ic-1."

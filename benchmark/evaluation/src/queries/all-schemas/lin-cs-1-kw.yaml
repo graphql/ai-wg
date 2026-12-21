@@ -3,7 +3,7 @@ schemaId: linear
 query: customer issues tracked needs
 operation: |
   query {
-    customer(id: "<id>") {
+    customer(id: "customer-globex") {
       needs {
         issue {
           id
@@ -16,7 +16,6 @@ targetFields:
   - CustomerNeed.body
 targetTypes:
   - CustomerNeed
-  - Customer
 mustInclude:
   - Query.customer
   - Customer.needs
@@ -25,4 +24,4 @@ mustInclude:
   - Query.customer(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-cs-1. All issues tied to a specific customer.
+notes: Keyword variant of lin-cs-1.

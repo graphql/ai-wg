@@ -1,15 +1,13 @@
 id: lin-ic-12-kw
 schemaId: linear
-query: comments reactions emoji popular
+query: comments emoji reactions list
 operation: |
   query {
     comments(first: 10) {
       nodes {
+        id
         reactions {
           emoji
-        }
-        user {
-          id
         }
       }
     }
@@ -21,10 +19,10 @@ targetTypes:
   - Comment
 mustInclude:
   - Query.comments
+  - Comment.id
   - Comment.reactions
   - Reaction.emoji
-  - Comment.user
   - Query.comments(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-12. Reactions on individual comments.
+notes: Keyword variant of lin-ic-12.

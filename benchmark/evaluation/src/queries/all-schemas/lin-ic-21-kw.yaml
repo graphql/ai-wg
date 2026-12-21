@@ -7,14 +7,18 @@ operation: |
       nodes {
         project {
           id
+          name
         }
         team {
           id
+          name
         }
       }
     }
   }
-targetFields: []
+targetFields:
+  - Project.name
+  - Team.name
 targetTypes:
   - NotificationSubscription
 mustInclude:
@@ -22,6 +26,8 @@ mustInclude:
   - NotificationSubscription.project
   - NotificationSubscription.team
   - Query.notificationSubscriptions(first:)
+  - Project.name
+  - Team.name
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-21. What I am subscribed to.
+notes: Keyword variant of lin-ic-21.

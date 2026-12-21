@@ -1,6 +1,6 @@
 id: lin-ic-14-kw
 schemaId: linear
-query: team membership owner role
+query: my teams owner role
 operation: |
   query {
     viewer {
@@ -8,6 +8,7 @@ operation: |
         nodes {
           team {
             id
+            name
           }
           owner
         }
@@ -15,15 +16,18 @@ operation: |
     }
   }
 targetFields:
+  - Team.name
   - TeamMembership.owner
 targetTypes:
   - TeamMembership
+  - Team
 mustInclude:
   - Query.viewer
   - User.teamMemberships
   - TeamMembership.team
   - TeamMembership.owner
+  - Team.name
   - User.teamMemberships(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-14. Team membership rows with ownership flag.
+notes: Keyword variant of lin-ic-14.

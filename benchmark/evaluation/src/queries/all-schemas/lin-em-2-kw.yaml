@@ -1,32 +1,34 @@
 id: lin-em-2-kw
 schemaId: linear
-query: initiatives active projects rollup
+query: initiatives projects rollup
 operation: |
   query {
     initiatives(first: 10) {
       nodes {
+        id
+        name
         projects(first: 10) {
           nodes {
             id
+            name
           }
         }
-        status
-        targetDate
       }
     }
   }
 targetFields:
-  - Initiative.status
-  - Initiative.targetDate
+  - Initiative.name
+  - Project.name
 targetTypes:
   - Initiative
+  - Project
 mustInclude:
   - Query.initiatives
-  - Initiative.projects
-  - Initiative.status
-  - Initiative.targetDate
-  - Initiative.projects(first:)
   - Query.initiatives(first:)
+  - Initiative.name
+  - Initiative.projects
+  - Initiative.projects(first:)
+  - Project.name
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-2. Initiatives roll up multiple projects; useful for strategic reporting.
+notes: Keyword variant of lin-em-2.

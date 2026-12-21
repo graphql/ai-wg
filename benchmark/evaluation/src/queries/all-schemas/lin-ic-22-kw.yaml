@@ -25,4 +25,4 @@ mustInclude:
   - User.timezone
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-22. My profile basics.
+notes: Keyword variant of lin-ic-22.

@@ -30,4 +30,4 @@ shouldInclude:
   - Query.regionByName(name:)
   - RegionForecast
   - Region.name
-notes: Keyword variant of sg-region-forecast. Generated assuming LLM-as-caller without schema knowledge. Single-question multi-hop. Tests entity-anchored entry-point selection on a small schema.
+notes: Keyword variant of sg-region-forecast.

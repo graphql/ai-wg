@@ -6,10 +6,10 @@ operation: |
     issueLabels(first: 10) {
       nodes {
         name
-        team {
-          id
-        }
         color
+        team {
+          name
+        }
       }
     }
   }
@@ -26,4 +26,4 @@ mustInclude:
   - Query.issueLabels(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-11. Label taxonomy review.
+notes: Keyword variant of lin-tl-11.

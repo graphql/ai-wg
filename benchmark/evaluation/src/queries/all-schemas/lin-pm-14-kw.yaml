@@ -3,7 +3,7 @@ schemaId: linear
 query: search documents keyword
 operation: |
   query {
-    searchDocuments(term: "<id>") {
+    searchDocuments(term: "incident response plan") {
       nodes {
         title
       }
@@ -20,4 +20,4 @@ mustInclude:
   - Query.searchDocuments(term:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-14. Document full-text search.
+notes: Keyword variant of lin-pm-14.

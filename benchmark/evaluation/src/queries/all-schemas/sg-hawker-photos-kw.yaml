@@ -6,7 +6,6 @@ operation: |
     allHawkerCentres {
       name
       photoUrl
-      status
     }
   }
 targetFields:
@@ -20,4 +19,4 @@ mustInclude:
 mustExclude: []
 shouldInclude:
   - HawkerCentre.name
-notes: Keyword variant of sg-hawker-photos. Generated assuming LLM-as-caller without schema knowledge. Simple single-root flat path. Floor case for any working algorithm.
+notes: Keyword variant of sg-hawker-photos.

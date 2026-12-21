@@ -5,26 +5,27 @@ operation: |
   query {
     issues(first: 10) {
       nodes {
+        id
+        title
         reactions {
           emoji
-          user {
-            id
-          }
         }
       }
     }
   }
 targetFields:
+  - Issue.title
   - Reaction.emoji
 targetTypes:
   - Reaction
   - Issue
 mustInclude:
   - Query.issues
+  - Issue.id
+  - Issue.title
   - Issue.reactions
   - Reaction.emoji
-  - Reaction.user
   - Query.issues(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-11. Reactions on issues for sentiment / interest.
+notes: Keyword variant of lin-ic-11.

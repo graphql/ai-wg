@@ -3,12 +3,10 @@ schemaId: linear
 query: initiative recent update health body
 operation: |
   query {
-    initiative(id: "<id>") {
-      initiativeUpdates(first: 10) {
-        nodes {
-          body
-          health
-        }
+    initiative(id: "initiative-platform-refactor") {
+      lastUpdate {
+        body
+        health
       }
     }
   }
@@ -20,11 +18,10 @@ targetTypes:
   - Initiative
 mustInclude:
   - Query.initiative
-  - Initiative.initiativeUpdates
+  - Initiative.lastUpdate
   - InitiativeUpdate.body
   - InitiativeUpdate.health
-  - Initiative.initiativeUpdates(first:)
   - Query.initiative(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-7. Initiative-level status reporting.
+notes: Keyword variant of lin-em-7.

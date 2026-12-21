@@ -25,4 +25,4 @@ mustInclude:
 mustExclude: []
 shouldInclude:
   - TrafficCamera.cameraId
-notes: Keyword variant of sg-traffic-camera-locations. Generated assuming LLM-as-caller without schema knowledge. Multi-leaf single-root. Tests that the algorithm includes all relevant leaves, not just the top one.
+notes: Keyword variant of sg-traffic-camera-locations.

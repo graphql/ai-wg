@@ -1,29 +1,25 @@
 id: lin-pm-11-kw
 schemaId: linear
-query: documents recently updated creator
+query: projects last updated date
 operation: |
   query {
-    documents(first: 10) {
+    projects(first: 10) {
       nodes {
-        title
-        creator {
-          id
-        }
+        name
         updatedAt
       }
     }
   }
 targetFields:
-  - Document.title
-  - Document.updatedAt
+  - Project.name
+  - Project.updatedAt
 targetTypes:
-  - Document
+  - Project
 mustInclude:
-  - Query.documents
-  - Document.title
-  - Document.creator
-  - Document.updatedAt
-  - Query.documents(first:)
+  - Query.projects
+  - Project.name
+  - Project.updatedAt
+  - Query.projects(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-11. Workspace docs / wikis.
+notes: Keyword variant of lin-pm-11.

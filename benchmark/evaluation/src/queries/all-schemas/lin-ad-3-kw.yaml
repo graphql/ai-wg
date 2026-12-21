@@ -3,13 +3,15 @@ schemaId: linear
 query: integrations connected services
 operation: |
   query {
-    integrations(first: 10) {
-      nodes {
-        service
-        creator {
-          id
+    organization {
+      integrations(first: 10) {
+        nodes {
+          service
+          creator {
+            id
+          }
+          createdAt
         }
-        createdAt
       }
     }
   }
@@ -19,11 +21,12 @@ targetFields:
 targetTypes:
   - Integration
 mustInclude:
-  - Query.integrations
+  - Query.organization
+  - Organization.integrations
   - Integration.service
   - Integration.creator
   - Integration.createdAt
-  - Query.integrations(first:)
+  - Organization.integrations(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-3. Audit installed integrations.
+notes: Keyword variant of lin-ad-3.

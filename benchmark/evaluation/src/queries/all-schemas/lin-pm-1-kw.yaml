@@ -3,28 +3,31 @@ schemaId: linear
 query: project milestones target date upcoming
 operation: |
   query {
-    project(id: "<id>") {
+    project(id: "project-mobile-app") {
       projectMilestones(first: 10) {
         nodes {
-          targetDate
           name
+          targetDate
+          status
         }
       }
     }
   }
 targetFields:
-  - ProjectMilestone.targetDate
   - ProjectMilestone.name
+  - ProjectMilestone.targetDate
+  - ProjectMilestone.status
 targetTypes:
   - ProjectMilestone
   - Project
 mustInclude:
   - Query.project
   - Project.projectMilestones
-  - ProjectMilestone.targetDate
   - ProjectMilestone.name
+  - ProjectMilestone.targetDate
+  - ProjectMilestone.status
   - Project.projectMilestones(first:)
   - Query.project(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-1. Milestone status within a project.
+notes: Keyword variant of lin-pm-1.

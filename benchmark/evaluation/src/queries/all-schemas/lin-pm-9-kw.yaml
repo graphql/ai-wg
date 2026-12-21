@@ -5,26 +5,32 @@ operation: |
   query {
     customers(first: 10) {
       nodes {
+        name
         status {
-          id
+          name
         }
         tier {
-          id
+          name
         }
-        name
       }
     }
   }
 targetFields:
   - Customer.name
+  - CustomerStatus.name
+  - CustomerTier.name
 targetTypes:
   - Customer
+  - CustomerStatus
+  - CustomerTier
 mustInclude:
   - Query.customers
   - Customer.status
   - Customer.tier
   - Customer.name
+  - CustomerStatus.name
+  - CustomerTier.name
   - Query.customers(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-9. Customer book grouped by status and tier.
+notes: Keyword variant of lin-pm-9.

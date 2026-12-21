@@ -22,4 +22,4 @@ mustInclude:
   - OAuthApplication.redirectUris
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-6. OAuth app inventory.
+notes: Keyword variant of lin-ad-6.

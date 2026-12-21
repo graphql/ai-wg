@@ -5,11 +5,10 @@ operation: |
   query {
     users(first: 10) {
       nodes {
-        assignedIssues(first: 10) {
+        name
+        assignedIssues(first: 10, filter: { state: { type: { in: ["unstarted", "started"] } } }) {
           nodes {
-            state {
-              id
-            }
+            title
             priority
           }
         }
@@ -17,16 +16,21 @@ operation: |
     }
   }
 targetFields:
+  - User.name
+  - Issue.title
   - Issue.priority
 targetTypes:
+  - User
   - Issue
 mustInclude:
   - Query.users
+  - User.name
   - User.assignedIssues
-  - Issue.state
+  - Issue.title
   - Issue.priority
   - Query.users(first:)
   - User.assignedIssues(first:)
+  - User.assignedIssues(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-9. Load distribution across all engineers org-wide.
+notes: Keyword variant of lin-em-9.

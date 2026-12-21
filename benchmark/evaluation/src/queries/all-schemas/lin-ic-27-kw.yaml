@@ -3,30 +3,33 @@ schemaId: linear
 query: issue stakeholders creator assignee subscribers
 operation: |
   query {
-    issue(id: "<id>") {
+    issue(id: "ENG-902") {
       subscribers(first: 10) {
         nodes {
-          id
+          name
         }
       }
       assignee {
-        id
+        name
       }
       creator {
-        id
+        name
       }
     }
   }
-targetFields: []
+targetFields:
+  - User.name
 targetTypes:
+  - User
   - Issue
 mustInclude:
   - Query.issue
   - Issue.subscribers
   - Issue.assignee
   - Issue.creator
+  - User.name
   - Issue.subscribers(first:)
   - Query.issue(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-27. Stakeholders on a single issue.
+notes: Keyword variant of lin-ic-27.

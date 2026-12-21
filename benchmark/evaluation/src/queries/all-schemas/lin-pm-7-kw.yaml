@@ -1,29 +1,25 @@
 id: lin-pm-7-kw
 schemaId: linear
-query: projects target date slipped overdue
+query: projects target dates list
 operation: |
   query {
     projects(first: 10) {
       nodes {
-        startDate
+        name
         targetDate
-        lead {
-          id
-        }
       }
     }
   }
 targetFields:
-  - Project.startDate
+  - Project.name
   - Project.targetDate
 targetTypes:
   - Project
 mustInclude:
   - Query.projects
-  - Project.startDate
+  - Project.name
   - Project.targetDate
-  - Project.lead
   - Query.projects(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-7. PM monitors target-date slippage across the portfolio.
+notes: Keyword variant of lin-pm-7.

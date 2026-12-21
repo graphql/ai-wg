@@ -1,15 +1,12 @@
 id: lin-cs-4-kw
 schemaId: linear
-query: support tickets attachments issues
+query: workspace issue attachments source type
 operation: |
   query {
     attachments(first: 10) {
       nodes {
         title
         url
-        issue {
-          id
-        }
         sourceType
       }
     }
@@ -24,9 +21,8 @@ mustInclude:
   - Query.attachments
   - Attachment.title
   - Attachment.url
-  - Attachment.issue
   - Attachment.sourceType
   - Query.attachments(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-cs-4. Support tickets attached to issues (e.g. Zendesk).
+notes: Keyword variant of lin-cs-4.

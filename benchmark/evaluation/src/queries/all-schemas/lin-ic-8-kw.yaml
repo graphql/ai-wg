@@ -7,31 +7,11 @@ operation: |
       assignedIssues(first: 10) {
         nodes {
           id
-          subIssueSortOrder
-          parent {
-            id
-            subIssueSortOrder
-            parent {
-              id
-            }
-            children(first: 10) {
-              nodes {
-                id
-              }
-            }
-          }
+          title
           children(first: 10) {
             nodes {
               id
-              subIssueSortOrder
-              parent {
-                id
-              }
-              children(first: 10) {
-                nodes {
-                  id
-                }
-              }
+              title
             }
           }
         }
@@ -40,18 +20,17 @@ operation: |
   }
 targetFields:
   - Issue.id
-  - Issue.subIssueSortOrder
+  - Issue.title
 targetTypes:
   - Issue
 mustInclude:
   - Query.viewer
   - User.assignedIssues
-  - Issue.subIssueSortOrder
-  - Issue.parent
+  - Issue.title
   - Issue.children
   - IssueConnection.nodes
   - Issue.children(first:)
   - User.assignedIssues(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-8. My tasks and any sub-tasks beneath them.
+notes: Keyword variant of lin-ic-8.

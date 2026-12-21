@@ -3,27 +3,28 @@ schemaId: linear
 query: churn risk customer status
 operation: |
   query {
-    customers(first: 10) {
+    customers(first: 10, filter: { status: { name: { eqIgnoreCase: "Churn Risk" } } }) {
       nodes {
+        name
         status {
           name
         }
-        updatedAt
       }
     }
   }
 targetFields:
+  - Customer.name
   - CustomerStatus.name
-  - Customer.updatedAt
 targetTypes:
   - CustomerStatus
   - Customer
 mustInclude:
   - Query.customers
+  - Customer.name
   - Customer.status
   - CustomerStatus.name
-  - Customer.updatedAt
   - Query.customers(first:)
+  - Query.customers(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-cs-8. Churn-risk customer list.
+notes: Keyword variant of lin-cs-8.

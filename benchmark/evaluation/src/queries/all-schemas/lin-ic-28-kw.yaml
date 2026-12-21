@@ -4,22 +4,29 @@ query: my snoozed issues snoozedUntilAt
 operation: |
   query {
     viewer {
-      assignedIssues(first: 10) {
+      assignedIssues(first: 10, filter: { snoozedUntilAt: { null: false } }) {
         nodes {
+          identifier
+          title
           snoozedUntilAt
         }
       }
     }
   }
 targetFields:
+  - Issue.identifier
+  - Issue.title
   - Issue.snoozedUntilAt
 targetTypes:
   - Issue
 mustInclude:
   - Query.viewer
   - User.assignedIssues
+  - Issue.identifier
+  - Issue.title
   - Issue.snoozedUntilAt
   - User.assignedIssues(first:)
+  - User.assignedIssues(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-28. Snoozed work that will resurface.
+notes: Keyword variant of lin-ic-28.

@@ -3,10 +3,11 @@ schemaId: linear
 query: recent cycle velocity completed history
 operation: |
   query {
-    cycles(first: 10) {
+    cycles(first: 5, filter: { isPast: { eq: true } }) {
       nodes {
         completedAt
-        progress
+        completedScopeHistory
+        scopeHistory
         team {
           id
         }
@@ -17,7 +18,8 @@ operation: |
   }
 targetFields:
   - Cycle.completedAt
-  - Cycle.progress
+  - Cycle.completedScopeHistory
+  - Cycle.scopeHistory
   - Cycle.startsAt
   - Cycle.endsAt
 targetTypes:
@@ -25,11 +27,13 @@ targetTypes:
 mustInclude:
   - Query.cycles
   - Cycle.completedAt
-  - Cycle.progress
+  - Cycle.completedScopeHistory
+  - Cycle.scopeHistory
   - Cycle.team
   - Cycle.startsAt
   - Cycle.endsAt
   - Query.cycles(first:)
+  - Query.cycles(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-5. Multi-cycle velocity trend across recent cycles.
+notes: Keyword variant of lin-tl-5.

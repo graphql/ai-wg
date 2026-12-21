@@ -22,4 +22,4 @@ mustInclude:
   - Organization.name
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-12. Org-level branding/release channel.
+notes: Keyword variant of lin-ad-12.

@@ -3,7 +3,7 @@ schemaId: linear
 query: issue branch name url
 operation: |
   query {
-    issue(id: "<id>") {
+    issue(id: "ENG-512") {
       identifier
       branchName
       url
@@ -23,4 +23,4 @@ mustInclude:
   - Query.issue(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-16. Get the git-branch name + url for an issue.
+notes: Keyword variant of lin-ic-16.

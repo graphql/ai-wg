@@ -3,7 +3,7 @@ schemaId: linear
 query: issue subscribers followers
 operation: |
   query {
-    issue(id: "<id>") {
+    issue(id: "ENG-99") {
       subscribers(first: 10) {
         nodes {
           name
@@ -24,4 +24,4 @@ mustInclude:
   - Query.issue(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-19. Who is subscribed to follow updates on an issue.
+notes: Keyword variant of lin-ic-19.

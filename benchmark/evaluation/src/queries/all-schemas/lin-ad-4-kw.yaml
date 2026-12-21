@@ -1,14 +1,14 @@
 id: lin-ad-4-kw
 schemaId: linear
-query: webhooks list enabled url
+query: workspace webhooks target team
 operation: |
   query {
     webhooks(first: 10) {
       nodes {
         url
-        enabled
         team {
           id
+          name
         }
         allPublicTeams
       }
@@ -16,17 +16,15 @@ operation: |
   }
 targetFields:
   - Webhook.url
-  - Webhook.enabled
   - Webhook.allPublicTeams
 targetTypes:
   - Webhook
 mustInclude:
   - Query.webhooks
   - Webhook.url
-  - Webhook.enabled
   - Webhook.team
   - Webhook.allPublicTeams
   - Query.webhooks(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-4. Webhook configuration audit.
+notes: Keyword variant of lin-ad-4.

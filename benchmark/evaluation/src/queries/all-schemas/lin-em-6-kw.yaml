@@ -1,9 +1,9 @@
 id: lin-em-6-kw
 schemaId: linear
-query: project latest update health body
+query: active projects latest health update
 operation: |
   query {
-    projects(first: 10) {
+    projects(first: 10, filter: { status: { type: { eq: "started" } } }) {
       nodes {
         health
         lastUpdate {
@@ -24,6 +24,7 @@ mustInclude:
   - Project.lastUpdate
   - ProjectUpdate.body
   - Query.projects(first:)
+  - Query.projects(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-6. EM scans most recent project health updates.
+notes: Keyword variant of lin-em-6.

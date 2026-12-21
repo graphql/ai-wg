@@ -3,7 +3,7 @@ schemaId: linear
 query: branch name lookup issue
 operation: |
   query {
-    issueVcsBranchSearch(branchName: "<id>") {
+    issueVcsBranchSearch(branchName: "fix-rate-limit") {
       identifier
       title
     }
@@ -20,4 +20,4 @@ mustInclude:
   - Query.issueVcsBranchSearch(branchName:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-17. Resolve a branch name back to its issue.
+notes: Keyword variant of lin-ic-17.

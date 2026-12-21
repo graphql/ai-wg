@@ -3,7 +3,7 @@ schemaId: linear
 query: search issues fulltext term
 operation: |
   query {
-    searchIssues(term: "<id>") {
+    searchIssues(term: "rate limit") {
       nodes {
         title
         identifier
@@ -23,4 +23,4 @@ mustInclude:
   - Query.searchIssues(term:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-15. Full-text issue search.
+notes: Keyword variant of lin-ic-15.
