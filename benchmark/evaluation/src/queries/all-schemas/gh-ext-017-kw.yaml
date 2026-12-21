@@ -4,28 +4,31 @@ query: comment count pull requests merged
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      pullRequests(first: 10) {
+      pullRequests(first: 10, states: MERGED) {
         nodes {
+          number
+          title
           totalCommentsCount
-          merged
         }
       }
     }
   }
 targetFields:
+  - PullRequest.number
+  - PullRequest.title
   - PullRequest.totalCommentsCount
-  - PullRequest.merged
 targetTypes:
   - PullRequest
-  - Comment
 mustInclude:
   - Query.repository
   - Repository.pullRequests
+  - PullRequest.number
+  - PullRequest.title
   - PullRequest.totalCommentsCount
-  - PullRequest.merged
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequests(first:)
+  - Repository.pullRequests(states:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-017. Merged PRs and their cumulative comment counts.
+notes: Keyword variant of gh-ext-017.

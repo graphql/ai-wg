@@ -1,18 +1,18 @@
 id: gh-ext-047-kw
 schemaId: github
-query: forks ahead upstream
+query: my forks ahead of upstream
 operation: |
   query {
     viewer {
-      repositories(first: 10) {
+      repositories(first: 10, isFork: true) {
         nodes {
-          isFork
+          nameWithOwner
           parent {
-            __typename
+            nameWithOwner
           }
           defaultBranchRef {
-            compare(headRef: "example") {
-              __typename
+            compare(headRef: "main") {
+              aheadBy
             }
           }
         }
@@ -20,18 +20,23 @@ operation: |
     }
   }
 targetFields:
-  - Repository.isFork
+  - Repository.nameWithOwner
+  - Repository.parent
+  - Comparison.aheadBy
 targetTypes:
   - Repository
+  - Comparison
 mustInclude:
   - Query.viewer
   - User.repositories
-  - Repository.isFork
+  - Repository.nameWithOwner
   - Repository.parent
   - Repository.defaultBranchRef
   - Ref.compare
   - Ref.compare(headRef:)
+  - Comparison.aheadBy
   - User.repositories(first:)
+  - User.repositories(isFork:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-047. My fork repositories and the ahead-by comparison with their upstream.
+notes: Keyword variant of gh-ext-047.

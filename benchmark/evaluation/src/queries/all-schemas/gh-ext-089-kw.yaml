@@ -15,6 +15,7 @@ targetFields:
   - User.login
 targetTypes:
   - User
+  - Organization
 mustInclude:
   - Query.organization
   - Organization.pendingMembers
@@ -24,4 +25,4 @@ mustInclude:
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-089. Organization pending member invitations.
+notes: Keyword variant of gh-ext-089.

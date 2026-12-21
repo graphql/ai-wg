@@ -6,24 +6,43 @@ operation: |
     repository(name: "example", owner: "octocat") {
       pullRequests(first: 10) {
         nodes {
-          timelineItems(first: 10) {
-            __typename
+          number
+          title
+          timelineItems(first: 10, itemTypes: [REOPENED_EVENT]) {
+            nodes {
+              ... on ReopenedEvent {
+                createdAt
+                actor {
+                  login
+                }
+              }
+            }
           }
         }
       }
     }
   }
-targetFields: []
-targetTypes: []
+targetFields:
+  - PullRequest.number
+  - PullRequest.title
+  - ReopenedEvent.createdAt
+  - Actor.login
+targetTypes:
+  - PullRequest
+  - ReopenedEvent
 mustInclude:
   - Query.repository
   - Repository.pullRequests
   - PullRequest.timelineItems
+  - PullRequest.number
+  - PullRequest.title
   - ReopenedEvent.actor
+  - ReopenedEvent.createdAt
   - PullRequest.timelineItems(first:)
+  - PullRequest.timelineItems(itemTypes:)
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequests(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-016. Detect reopen events on PRs through the timeline.
+notes: Keyword variant of gh-ext-016.

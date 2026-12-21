@@ -6,10 +6,14 @@ operation: |
     repository(name: "example", owner: "octocat") {
       pullRequests(first: 10) {
         nodes {
+          number
+          title
           reviewRequests(first: 10) {
             nodes {
               requestedReviewer {
-                __typename
+                ... on User {
+                  login
+                }
               }
             }
           }
@@ -17,11 +21,16 @@ operation: |
       }
     }
   }
-targetFields: []
+targetFields:
+  - PullRequest.number
+  - PullRequest.title
+  - User.login
 targetTypes: []
 mustInclude:
   - Query.repository
   - Repository.pullRequests
+  - PullRequest.number
+  - PullRequest.title
   - PullRequest.reviewRequests
   - ReviewRequest.requestedReviewer
   - PullRequest.reviewRequests(first:)
@@ -30,4 +39,4 @@ mustInclude:
   - Repository.pullRequests(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-015. Walk PRs whose review-request list contains a particular reviewer.
+notes: Keyword variant of gh-ext-015.

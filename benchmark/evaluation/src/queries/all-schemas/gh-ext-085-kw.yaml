@@ -1,17 +1,14 @@
 id: gh-ext-085-kw
 schemaId: github
-query: teams added this year
+query: my team memberships across orgs
 operation: |
   query {
     viewer {
       organizations(first: 10) {
         nodes {
-          teams(first: 10) {
+          teams(first: 10, role: MEMBER) {
             nodes {
-              members(first: 10) {
-                __typename
-              }
-              createdAt
+              name
             }
           }
         }
@@ -19,18 +16,17 @@ operation: |
     }
   }
 targetFields:
-  - Team.createdAt
+  - Team.name
 targetTypes:
   - Team
 mustInclude:
   - Query.viewer
   - User.organizations
   - Organization.teams
-  - Team.members
-  - Team.createdAt
+  - Team.name
+  - Organization.teams(role:)
   - Organization.teams(first:)
-  - Team.members(first:)
   - User.organizations(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-085. Teams I belong to via my organizations, filtered by when I joined.
+notes: Keyword variant of gh-ext-085.

@@ -1,12 +1,12 @@
 id: gh-ext-036-kw
 schemaId: github
-query: open code scanning error severity
+query: open dependency vulnerability alerts severity
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      vulnerabilityAlerts(first: 10) {
+      vulnerabilityAlerts(first: 10, states: [OPEN]) {
         nodes {
-          state
+          number
           securityVulnerability {
             severity
           }
@@ -15,7 +15,7 @@ operation: |
     }
   }
 targetFields:
-  - RepositoryVulnerabilityAlert.state
+  - RepositoryVulnerabilityAlert.number
   - SecurityVulnerability.severity
 targetTypes:
   - RepositoryVulnerabilityAlert
@@ -23,12 +23,13 @@ targetTypes:
 mustInclude:
   - Query.repository
   - Repository.vulnerabilityAlerts
-  - RepositoryVulnerabilityAlert.state
+  - RepositoryVulnerabilityAlert.number
   - RepositoryVulnerabilityAlert.securityVulnerability
   - SecurityVulnerability.severity
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.vulnerabilityAlerts(first:)
+  - Repository.vulnerabilityAlerts(states:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-036. Open vulnerability alerts at high or critical severity stand in for code scanning alerts.
+notes: Keyword variant of gh-ext-036.

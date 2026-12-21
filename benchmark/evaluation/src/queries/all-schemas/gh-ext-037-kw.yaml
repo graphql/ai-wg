@@ -1,20 +1,20 @@
 id: gh-ext-037-kw
 schemaId: github
-query: published security advisories cve
+query: security advisories identifiers
 operation: |
   query {
     securityAdvisories(first: 10) {
       nodes {
         identifiers {
+          type
           value
         }
-        publishedAt
       }
     }
   }
 targetFields:
+  - SecurityAdvisoryIdentifier.type
   - SecurityAdvisoryIdentifier.value
-  - SecurityAdvisory.publishedAt
 targetTypes:
   - SecurityAdvisoryIdentifier
   - SecurityAdvisory
@@ -22,9 +22,9 @@ mustInclude:
   - Query.securityAdvisories
   - SecurityAdvisoryConnection.nodes
   - SecurityAdvisory.identifiers
+  - SecurityAdvisoryIdentifier.type
   - SecurityAdvisoryIdentifier.value
-  - SecurityAdvisory.publishedAt
   - Query.securityAdvisories(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-037. Top-level security advisories listing with their CVE identifiers (the schema only exposes GitHub Security Advisory Database entries; per-repo advisories are reachable through Query.securityAdvisories).
+notes: Keyword variant of gh-ext-037.

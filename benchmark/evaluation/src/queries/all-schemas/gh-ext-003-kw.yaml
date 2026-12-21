@@ -1,11 +1,13 @@
 id: gh-ext-003-kw
 schemaId: github
-query: pull requests modifying file path
+query: pull requests changed files list
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
       pullRequests(first: 10) {
         nodes {
+          number
+          title
           files(first: 10) {
             nodes {
               path
@@ -16,12 +18,17 @@ operation: |
     }
   }
 targetFields:
+  - PullRequest.number
+  - PullRequest.title
   - PullRequestChangedFile.path
 targetTypes:
+  - PullRequest
   - PullRequestChangedFile
 mustInclude:
   - Query.repository
   - Repository.pullRequests
+  - PullRequest.number
+  - PullRequest.title
   - PullRequest.files
   - PullRequestChangedFile.path
   - PullRequest.files(first:)
@@ -30,4 +37,4 @@ mustInclude:
   - Repository.pullRequests(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-003. Search across PRs and filter by a specific changed file path.
+notes: Keyword variant of gh-ext-003.

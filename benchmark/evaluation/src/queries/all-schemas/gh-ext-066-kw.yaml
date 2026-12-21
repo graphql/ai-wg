@@ -7,13 +7,20 @@ operation: |
       pullRequest(number: 1) {
         closingIssuesReferences(first: 10) {
           nodes {
-            __typename
+            number
+            title
+            state
+            url
           }
         }
       }
     }
   }
-targetFields: []
+targetFields:
+  - Issue.number
+  - Issue.title
+  - Issue.state
+  - Issue.url
 targetTypes:
   - Issue
 mustInclude:
@@ -21,10 +28,14 @@ mustInclude:
   - Repository.pullRequest
   - PullRequest.closingIssuesReferences
   - IssueConnection.nodes
+  - Issue.number
+  - Issue.title
+  - Issue.state
+  - Issue.url
   - PullRequest.closingIssuesReferences(first:)
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequest(number:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-066. Issues linked to a PR as the closing reference.
+notes: Keyword variant of gh-ext-066.

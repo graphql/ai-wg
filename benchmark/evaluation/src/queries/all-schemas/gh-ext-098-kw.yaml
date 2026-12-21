@@ -22,4 +22,4 @@ mustInclude:
   - RateLimit.resetAt
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-098. GraphQL rate limit budget remaining.
+notes: Keyword variant of gh-ext-098.

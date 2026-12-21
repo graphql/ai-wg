@@ -17,6 +17,7 @@ targetFields:
   - Discussion.title
 targetTypes:
   - Discussion
+  - Comment
 mustInclude:
   - Query.repository
   - Repository.discussions
@@ -27,4 +28,4 @@ mustInclude:
   - Repository.discussions(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-076. Locked discussions in a repository.
+notes: Keyword variant of gh-ext-076.

@@ -1,6 +1,6 @@
 id: gh-ext-068-kw
 schemaId: github
-query: repositories depending on package
+query: dependency manifest packages repository
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
@@ -31,4 +31,4 @@ mustInclude:
   - Repository.dependencyGraphManifests(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-068. Walk dependency graph manifests of a repo and filter by package name.
+notes: Keyword variant of gh-ext-068.

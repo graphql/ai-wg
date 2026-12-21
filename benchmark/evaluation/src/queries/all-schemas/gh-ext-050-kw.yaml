@@ -25,4 +25,4 @@ mustInclude:
   - Query.repository(owner:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-050. Repository license info.
+notes: Keyword variant of gh-ext-050.

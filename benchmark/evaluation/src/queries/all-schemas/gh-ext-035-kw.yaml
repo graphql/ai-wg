@@ -1,14 +1,13 @@
 id: gh-ext-035-kw
 schemaId: github
-query: secret scanning false positives month
+query: dismissed vulnerability alerts dismissal reason
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      vulnerabilityAlerts(first: 10) {
+      vulnerabilityAlerts(first: 10, states: [DISMISSED]) {
         nodes {
           dismissReason
           dismissedAt
-          autoDismissedAt
         }
       }
     }
@@ -16,7 +15,6 @@ operation: |
 targetFields:
   - RepositoryVulnerabilityAlert.dismissReason
   - RepositoryVulnerabilityAlert.dismissedAt
-  - RepositoryVulnerabilityAlert.autoDismissedAt
 targetTypes:
   - RepositoryVulnerabilityAlert
 mustInclude:
@@ -24,10 +22,10 @@ mustInclude:
   - Repository.vulnerabilityAlerts
   - RepositoryVulnerabilityAlert.dismissReason
   - RepositoryVulnerabilityAlert.dismissedAt
-  - RepositoryVulnerabilityAlert.autoDismissedAt
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.vulnerabilityAlerts(first:)
+  - Repository.vulnerabilityAlerts(states:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-035. Secret scanning is not exposed; nearest is vulnerability alerts dismissed with a reason in a date window.
+notes: Keyword variant of gh-ext-035.

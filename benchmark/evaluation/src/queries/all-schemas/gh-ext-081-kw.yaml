@@ -1,6 +1,6 @@
 id: gh-ext-081-kw
 schemaId: github
-query: project items updated 24 hours
+query: project items last updated time
 operation: |
   query {
     organization(login: "octocat") {
@@ -28,4 +28,4 @@ mustInclude:
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-081. Project items ordered by updatedAt timestamp.
+notes: Keyword variant of gh-ext-081.

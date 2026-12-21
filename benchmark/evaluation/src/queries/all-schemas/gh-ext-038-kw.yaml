@@ -1,39 +1,49 @@
 id: gh-ext-038-kw
 schemaId: github
-query: stale dependabot prs
+query: open prs author review count
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      pullRequests(first: 10) {
+      pullRequests(first: 10, states: [OPEN]) {
         nodes {
+          number
+          title
           author {
             login
           }
           createdAt
           reviews(first: 10) {
-            __typename
+            totalCount
           }
         }
       }
     }
   }
 targetFields:
+  - PullRequest.number
+  - PullRequest.title
   - Actor.login
   - PullRequest.createdAt
+  - PullRequestReviewConnection.totalCount
 targetTypes:
   - Actor
   - PullRequest
+  - PullRequestReviewConnection
 mustInclude:
   - Query.repository
   - Repository.pullRequests
+  - PullRequest.number
+  - PullRequest.title
   - PullRequest.author
   - Actor.login
   - PullRequest.createdAt
   - PullRequest.reviews
   - PullRequest.reviews(first:)
+  - PullRequestReviewConnection.totalCount
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequests(first:)
+  - Repository.pullRequests(states:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-038. PRs authored by dependabot[bot] that have no reviews after N days.
+notes: Keyword variant of gh-ext-038.

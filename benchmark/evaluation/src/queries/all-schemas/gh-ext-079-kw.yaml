@@ -1,6 +1,6 @@
 id: gh-ext-079-kw
 schemaId: github
-query: blocked project items
+query: archived project items
 operation: |
   query {
     organization(login: "octocat") {
@@ -8,28 +8,31 @@ operation: |
         nodes {
           items(first: 10) {
             nodes {
-              fieldValues(first: 10) {
-                __typename
-              }
+              id
+              isArchived
+              type
             }
           }
         }
       }
     }
   }
-targetFields: []
+targetFields:
+  - ProjectV2Item.id
+  - ProjectV2Item.isArchived
+  - ProjectV2Item.type
 targetTypes:
-  - Project
+  - ProjectV2Item
 mustInclude:
   - Query.organization
   - Organization.projectsV2
   - ProjectV2.items
-  - ProjectV2Item.fieldValues
-  - ProjectV2ItemFieldValue
+  - ProjectV2Item.id
+  - ProjectV2Item.isArchived
+  - ProjectV2Item.type
   - Organization.projectsV2(first:)
   - ProjectV2.items(first:)
-  - ProjectV2Item.fieldValues(first:)
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-079. Project items whose field values indicate blocked or flagged status.
+notes: Keyword variant of gh-ext-079.

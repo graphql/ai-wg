@@ -9,7 +9,7 @@ operation: |
           answer {
             body
             author {
-              __typename
+              login
             }
           }
         }
@@ -28,9 +28,10 @@ mustInclude:
   - Discussion.answer
   - DiscussionComment.body
   - DiscussionComment.author
+  - Actor.login
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.discussions(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-075. Discussion comments that are marked as the answer.
+notes: Keyword variant of gh-ext-075.

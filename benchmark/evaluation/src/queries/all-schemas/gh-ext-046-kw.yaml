@@ -1,14 +1,15 @@
 id: gh-ext-046-kw
 schemaId: github
-query: inactive followed users 90 days
+query: my followed users last updated
 operation: |
   query {
     viewer {
       following(first: 10) {
-        __typename
+        nodes {
+          login
+          updatedAt
+        }
       }
-      updatedAt
-      login
     }
   }
 targetFields:
@@ -19,10 +20,10 @@ targetTypes:
 mustInclude:
   - Query.viewer
   - User.following
-  - UserConnection.nodes
+  - FollowingConnection.nodes
   - User.updatedAt
   - User.login
   - User.following(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-046. Followed users plus their last activity timestamp.
+notes: Keyword variant of gh-ext-046.

@@ -4,26 +4,30 @@ query: audit log membership additions
 operation: |
   query {
     organization(login: "octocat") {
-      auditLog(first: 10) {
+      auditLog(first: 10, query: "action:org.add_member") {
         nodes {
-          __typename
+          ... on OrgAddMemberAuditEntry {
+            action
+            createdAt
+          }
         }
       }
     }
   }
 targetFields:
-  - AuditEntry.action
-  - AuditEntry.createdAt
+  - OrgAddMemberAuditEntry.action
+  - OrgAddMemberAuditEntry.createdAt
 targetTypes:
-  - AuditEntry
+  - OrgAddMemberAuditEntry
 mustInclude:
   - Query.organization
   - Organization.auditLog
   - OrganizationAuditEntryConnection.nodes
-  - AuditEntry.action
-  - AuditEntry.createdAt
+  - OrgAddMemberAuditEntry.action
+  - OrgAddMemberAuditEntry.createdAt
   - Organization.auditLog(first:)
+  - Organization.auditLog(query:)
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-091. Organization audit log entries filtered to membership actions and a date window.
+notes: Keyword variant of gh-ext-091.

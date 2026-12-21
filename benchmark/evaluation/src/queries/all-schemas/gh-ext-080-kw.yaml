@@ -6,12 +6,50 @@ operation: |
     organization(login: "octocat") {
       projectV2(number: 1) {
         fields(first: 10) {
-          __typename
+          nodes {
+            ... on ProjectV2Field {
+              name
+              dataType
+            }
+            ... on ProjectV2IterationField {
+              name
+              dataType
+            }
+            ... on ProjectV2SingleSelectField {
+              name
+              dataType
+            }
+          }
         }
         items(first: 10) {
           nodes {
             fieldValues(first: 10) {
-              __typename
+              nodes {
+                ... on ProjectV2ItemFieldTextValue {
+                  field {
+                    ... on ProjectV2Field {
+                      name
+                    }
+                  }
+                  text
+                }
+                ... on ProjectV2ItemFieldNumberValue {
+                  field {
+                    ... on ProjectV2Field {
+                      name
+                    }
+                  }
+                  number
+                }
+                ... on ProjectV2ItemFieldSingleSelectValue {
+                  field {
+                    ... on ProjectV2SingleSelectField {
+                      name
+                    }
+                  }
+                  name
+                }
+              }
             }
           }
         }
@@ -20,16 +58,31 @@ operation: |
   }
 targetFields:
   - ProjectV2Field.name
+  - ProjectV2Field.dataType
+  - ProjectV2ItemFieldTextValue.text
+  - ProjectV2ItemFieldNumberValue.number
+  - ProjectV2ItemFieldSingleSelectValue.name
 targetTypes:
   - ProjectV2Field
-  - Project
+  - ProjectV2IterationField
+  - ProjectV2SingleSelectField
+  - ProjectV2ItemFieldTextValue
+  - ProjectV2ItemFieldNumberValue
+  - ProjectV2ItemFieldSingleSelectValue
 mustInclude:
   - Query.organization
   - Organization.projectV2
   - ProjectV2.fields
   - ProjectV2Field.name
+  - ProjectV2Field.dataType
   - ProjectV2.items
   - ProjectV2Item.fieldValues
+  - ProjectV2ItemFieldTextValue.text
+  - ProjectV2ItemFieldTextValue.field
+  - ProjectV2ItemFieldNumberValue.number
+  - ProjectV2ItemFieldNumberValue.field
+  - ProjectV2ItemFieldSingleSelectValue.name
+  - ProjectV2ItemFieldSingleSelectValue.field
   - Organization.projectV2(number:)
   - ProjectV2.fields(first:)
   - ProjectV2.items(first:)
@@ -37,4 +90,4 @@ mustInclude:
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-080. Project custom fields and per-item values.
+notes: Keyword variant of gh-ext-080.

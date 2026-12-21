@@ -26,4 +26,4 @@ mustInclude:
   - Query.repository(owner:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-053. Issue templates available in the repository.
+notes: Keyword variant of gh-ext-053.

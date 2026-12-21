@@ -5,18 +5,15 @@ operation: |
   query {
     rateLimit {
       cost
-      nodeCount
     }
   }
 targetFields:
   - RateLimit.cost
-  - RateLimit.nodeCount
 targetTypes:
   - RateLimit
 mustInclude:
   - Query.rateLimit
   - RateLimit.cost
-  - RateLimit.nodeCount
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-099. Cost of the current GraphQL query.
+notes: Keyword variant of gh-ext-099.

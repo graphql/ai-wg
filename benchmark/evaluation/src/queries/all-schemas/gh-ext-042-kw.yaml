@@ -26,4 +26,4 @@ mustInclude:
   - Repository.watchers(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-042. GraphQL does not expose subscribe timestamps; nearest is the watchers connection of users.
+notes: Keyword variant of gh-ext-042.

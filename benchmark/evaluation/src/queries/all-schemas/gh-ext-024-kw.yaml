@@ -1,17 +1,17 @@
 id: gh-ext-024-kw
 schemaId: github
-query: cancelled workflow runs week
+query: head commit check suites workflow runs
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      object {
+      object(expression: "HEAD") {
         ... on Commit {
           checkSuites(first: 10) {
             nodes {
+              conclusion
               workflowRun {
                 runNumber
               }
-              conclusion
             }
           }
         }
@@ -24,7 +24,6 @@ targetFields:
 targetTypes:
   - WorkflowRun
   - CheckSuite
-  - Workflow
 mustInclude:
   - Query.repository
   - Repository.object
@@ -35,6 +34,7 @@ mustInclude:
   - Commit.checkSuites(first:)
   - Query.repository(name:)
   - Query.repository(owner:)
+  - Repository.object(expression:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-024. Inspect workflow runs reached via check suites and filter by CANCELLED conclusion.
+notes: Keyword variant of gh-ext-024.

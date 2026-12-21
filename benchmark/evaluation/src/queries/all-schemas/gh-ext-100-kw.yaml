@@ -3,24 +3,51 @@ schemaId: github
 query: cross-referenced issues across repos
 operation: |
   query {
-    search(query: "example", type: DISCUSSION, first: 10) {
-      nodes {
-        __typename
+    repository(owner: "octocat", name: "Hello-World") {
+      issues(first: 3) {
+        nodes {
+          number
+          title
+          timelineItems(first: 10, itemTypes: [CROSS_REFERENCED_EVENT]) {
+            nodes {
+              __typename
+              ... on CrossReferencedEvent {
+                isCrossRepository
+                source {
+                  __typename
+                  ... on Issue {
+                    repository {
+                      nameWithOwner
+                    }
+                  }
+                  ... on PullRequest {
+                    repository {
+                      nameWithOwner
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
-targetFields: []
+targetFields:
+  - Issue.number
+  - Issue.title
+  - Issue.url
+  - CrossReferencedEvent.isCrossRepository
 targetTypes:
   - Issue
 mustInclude:
-  - Query.search
-  - SearchResultItemConnection.nodes
+  - Query.repository
+  - Repository.issues
   - Issue.timelineItems
+  - CrossReferencedEvent.isCrossRepository
   - CrossReferencedEvent.source
-  - CrossReferencedEvent.target
-  - Query.search(first:)
-  - Query.search(query:)
-  - Query.search(type:)
+  - Query.repository(owner:)
+  - Query.repository(name:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-100. Use issue timelines and cross-referenced events to find issues linked across repos.
+notes: Keyword variant of gh-ext-100.

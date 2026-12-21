@@ -1,21 +1,21 @@
 id: gh-ext-044-kw
 schemaId: github
-query: popular gists author
+query: user gists descriptions star counts
 operation: |
   query {
     user(login: "octocat") {
-      gists(first: 10) {
+      gists(first: 10, orderBy: {field: CREATED_AT, direction: DESC}) {
         nodes {
+          name
+          description
           stargazerCount
-          owner {
-            __typename
-          }
         }
       }
     }
   }
 targetFields:
   - Gist.stargazerCount
+  - Gist.name
 targetTypes:
   - Gist
 mustInclude:
@@ -23,9 +23,9 @@ mustInclude:
   - User.gists
   - GistConnection.nodes
   - Gist.stargazerCount
-  - Gist.owner
+  - Gist.name
   - Query.user(login:)
   - User.gists(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-044. Gists with their star counts.
+notes: Keyword variant of gh-ext-044.

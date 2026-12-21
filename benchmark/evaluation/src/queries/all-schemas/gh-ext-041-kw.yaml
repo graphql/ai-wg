@@ -1,18 +1,24 @@
 id: gh-ext-041-kw
 schemaId: github
-query: stars by user this year
+query: user starred repositories star date
 operation: |
   query {
     user(login: "octocat") {
       starredRepositories(first: 10) {
         edges {
           starredAt
+          node {
+            nameWithOwner
+            url
+          }
         }
       }
     }
   }
 targetFields:
   - StarredRepositoryEdge.starredAt
+  - Repository.nameWithOwner
+  - Repository.url
 targetTypes:
   - User
 mustInclude:
@@ -20,8 +26,11 @@ mustInclude:
   - User.starredRepositories
   - StarredRepositoryConnection.edges
   - StarredRepositoryEdge.starredAt
+  - StarredRepositoryEdge.node
+  - Repository.nameWithOwner
+  - Repository.url
   - Query.user(login:)
   - User.starredRepositories(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-041. Starred repositories with the starredAt edge timestamp.
+notes: Keyword variant of gh-ext-041.

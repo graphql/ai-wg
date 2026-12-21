@@ -1,6 +1,6 @@
 id: gh-ext-067-kw
 schemaId: github
-query: pull requests co-authored commits
+query: pull request commit authors
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
@@ -9,7 +9,10 @@ operation: |
           nodes {
             commit {
               authors(first: 10) {
-                __typename
+                nodes {
+                  name
+                  email
+                }
               }
             }
           }
@@ -17,7 +20,9 @@ operation: |
       }
     }
   }
-targetFields: []
+targetFields:
+  - GitActor.name
+  - GitActor.email
 targetTypes:
   - Commit
 mustInclude:
@@ -27,10 +32,13 @@ mustInclude:
   - PullRequestCommit.commit
   - Commit.authors
   - Commit.authors(first:)
+  - GitActorConnection.nodes
+  - GitActor.name
+  - GitActor.email
   - PullRequest.commits(first:)
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequest(number:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-067. PR commits whose authors connection has more than one entry implies co-authoring.
+notes: Keyword variant of gh-ext-067.

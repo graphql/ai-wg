@@ -1,27 +1,30 @@
 id: gh-ext-064-kw
 schemaId: github
-query: pull requests title keyword
+query: search repositories keyword
 operation: |
   query {
-    search(query: "example", type: DISCUSSION, first: 10) {
+    search(query: "graphql", type: REPOSITORY, first: 5) {
       nodes {
-        __typename
+        ... on Repository {
+          name
+          url
+        }
       }
     }
   }
 targetFields:
-  - PullRequest.title
-  - PullRequest.url
+  - Repository.name
+  - Repository.url
 targetTypes:
-  - PullRequest
+  - Repository
 mustInclude:
   - Query.search
   - SearchResultItemConnection.nodes
-  - PullRequest.title
-  - PullRequest.url
+  - Repository.name
+  - Repository.url
   - Query.search(first:)
   - Query.search(query:)
   - Query.search(type:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-064. Use the search type with a query string against PR titles.
+notes: Keyword variant of gh-ext-064.

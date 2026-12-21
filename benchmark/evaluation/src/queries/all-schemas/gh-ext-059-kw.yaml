@@ -6,6 +6,7 @@ operation: |
     organization(login: "octocat") {
       repositories(first: 10) {
         nodes {
+          nameWithOwner
           isMirror
           mirrorUrl
         }
@@ -15,6 +16,7 @@ operation: |
 targetFields:
   - Repository.isMirror
   - Repository.mirrorUrl
+  - Repository.nameWithOwner
 targetTypes:
   - Repository
 mustInclude:
@@ -22,8 +24,9 @@ mustInclude:
   - Organization.repositories
   - Repository.isMirror
   - Repository.mirrorUrl
+  - Repository.nameWithOwner
   - Organization.repositories(first:)
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-059. Repositories where isMirror is true and their mirror URL.
+notes: Keyword variant of gh-ext-059.

@@ -4,7 +4,7 @@ query: latest gist user
 operation: |
   query {
     user(login: "octocat") {
-      gists(first: 10) {
+      gists(first: 1, orderBy: { field: CREATED_AT, direction: DESC }) {
         nodes {
           createdAt
           name
@@ -26,6 +26,7 @@ mustInclude:
   - Gist.name
   - Query.user(login:)
   - User.gists(first:)
+  - User.gists(orderBy:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-043. Gists of a user sorted by creation date.
+notes: Keyword variant of gh-ext-043.

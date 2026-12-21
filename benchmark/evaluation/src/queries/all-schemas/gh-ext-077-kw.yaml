@@ -1,6 +1,6 @@
 id: gh-ext-077-kw
 schemaId: github
-query: top discussion answerers
+query: org discussion answer authors
 operation: |
   query {
     organization(login: "octocat") {
@@ -10,7 +10,7 @@ operation: |
             nodes {
               answer {
                 author {
-                  __typename
+                  login
                 }
               }
             }
@@ -19,8 +19,10 @@ operation: |
       }
     }
   }
-targetFields: []
+targetFields:
+  - Actor.login
 targetTypes:
+  - User
   - Discussion
 mustInclude:
   - Query.organization
@@ -28,9 +30,10 @@ mustInclude:
   - Repository.discussions
   - Discussion.answer
   - DiscussionComment.author
+  - Actor.login
   - Organization.repositories(first:)
   - Query.organization(login:)
   - Repository.discussions(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-077. Across org repos, count discussion answer authors.
+notes: Keyword variant of gh-ext-077.

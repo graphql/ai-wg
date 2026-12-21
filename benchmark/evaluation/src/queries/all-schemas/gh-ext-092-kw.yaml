@@ -1,33 +1,32 @@
 id: gh-ext-092-kw
 schemaId: github
-query: org admins repository
+query: org member roles
 operation: |
   query {
     organization(login: "octocat") {
       membersWithRole(first: 10) {
-        __typename
-      }
-      repositories(first: 10) {
-        nodes {
-          viewerPermission
+        edges {
+          node {
+            login
+          }
+          role
         }
       }
     }
   }
 targetFields:
   - OrganizationMemberEdge.role
-  - Repository.viewerPermission
+  - User.login
 targetTypes:
-  - Repository
+  - OrganizationMemberEdge
 mustInclude:
   - Query.organization
   - Organization.membersWithRole
   - OrganizationMemberEdge.role
-  - Organization.repositories
-  - Repository.viewerPermission
+  - OrganizationMemberEdge.node
+  - User.login
   - Organization.membersWithRole(first:)
-  - Organization.repositories(first:)
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-092. Org members with role admin or repos where they have admin permission.
+notes: Keyword variant of gh-ext-092.

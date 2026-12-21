@@ -4,29 +4,45 @@ query: issues linked closed prs still open
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
-      issues(first: 10) {
+      issues(first: 10, states: [OPEN]) {
         nodes {
-          state
-          closedByPullRequestsReferences(first: 10) {
-            __typename
+          number
+          title
+          closedByPullRequestsReferences(first: 10, includeClosedPrs: true) {
+            nodes {
+              number
+              title
+              state
+            }
           }
         }
       }
     }
   }
 targetFields:
-  - Issue.state
+  - Issue.number
+  - Issue.title
+  - PullRequest.number
+  - PullRequest.title
+  - PullRequest.state
 targetTypes:
   - Issue
+  - PullRequest
 mustInclude:
   - Query.repository
   - Repository.issues
-  - Issue.state
+  - Issue.number
+  - Issue.title
   - Issue.closedByPullRequestsReferences
   - Issue.closedByPullRequestsReferences(first:)
+  - Issue.closedByPullRequestsReferences(includeClosedPrs:)
+  - PullRequest.number
+  - PullRequest.title
+  - PullRequest.state
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.issues(first:)
+  - Repository.issues(states:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-008. Open issues that have references to closed PRs.
+notes: Keyword variant of gh-ext-008.

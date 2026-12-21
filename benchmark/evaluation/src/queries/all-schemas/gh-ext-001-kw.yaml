@@ -7,13 +7,15 @@ operation: |
       defaultBranchRef {
         target {
           ... on Commit {
-            history(first: 10) {
-              __typename
+            history(first: 10, since: "2026-05-24T00:00:00Z") {
+              nodes {
+                author {
+                  name
+                  email
+                }
+                message
+              }
             }
-            author {
-              __typename
-            }
-            message
           }
         }
       }
@@ -21,18 +23,24 @@ operation: |
   }
 targetFields:
   - Commit.message
+  - GitActor.name
+  - GitActor.email
 targetTypes:
   - Commit
+  - GitActor
 mustInclude:
   - Query.repository
   - Repository.defaultBranchRef
   - Ref.target
   - Commit.history
-  - Commit.author
+  - CommitHistoryConnection.nodes
+  - GitActor.name
+  - GitActor.email
   - Commit.message
   - Commit.history(first:)
+  - Commit.history(since:)
   - Query.repository(name:)
   - Query.repository(owner:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-001. Walk default branch to commit history with authors and messages.
+notes: Keyword variant of gh-ext-001.

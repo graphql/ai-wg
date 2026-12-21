@@ -4,8 +4,9 @@ query: archived org repositories
 operation: |
   query {
     organization(login: "octocat") {
-      repositories(first: 10) {
+      repositories(first: 10, isArchived: true) {
         nodes {
+          name
           isArchived
           archivedAt
         }
@@ -13,17 +14,21 @@ operation: |
     }
   }
 targetFields:
+  - Repository.name
   - Repository.isArchived
   - Repository.archivedAt
 targetTypes:
   - Repository
+  - Organization
 mustInclude:
   - Query.organization
   - Organization.repositories
+  - Repository.name
   - Repository.isArchived
   - Repository.archivedAt
   - Organization.repositories(first:)
+  - Organization.repositories(isArchived:)
   - Query.organization(login:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-058. Organization repositories filtered to archived ones.
+notes: Keyword variant of gh-ext-058.

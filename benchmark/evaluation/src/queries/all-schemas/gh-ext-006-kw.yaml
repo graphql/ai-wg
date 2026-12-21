@@ -5,11 +5,10 @@ operation: |
   query {
     repository(name: "example", owner: "octocat") {
       pullRequest(number: 1) {
-        reviews(first: 10) {
+        reviews(first: 10, states: [CHANGES_REQUESTED]) {
           nodes {
-            state
             author {
-              __typename
+              login
             }
             body
           }
@@ -18,7 +17,7 @@ operation: |
     }
   }
 targetFields:
-  - PullRequestReview.state
+  - Actor.login
   - PullRequestReview.body
 targetTypes:
   - PullRequestReview
@@ -26,13 +25,14 @@ mustInclude:
   - Query.repository
   - Repository.pullRequest
   - PullRequest.reviews
-  - PullRequestReview.state
   - PullRequestReview.author
   - PullRequestReview.body
+  - Actor.login
   - PullRequest.reviews(first:)
+  - PullRequest.reviews(states:)
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequest(number:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-006. List reviews with CHANGES_REQUESTED state and their feedback bodies.
+notes: Keyword variant of gh-ext-006.

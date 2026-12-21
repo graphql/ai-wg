@@ -22,6 +22,7 @@ targetFields:
 targetTypes:
   - Environment
   - DeploymentProtectionRule
+  - Repository
 mustInclude:
   - Query.repository
   - Repository.environments
@@ -34,4 +35,4 @@ mustInclude:
   - Repository.environments(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-028. List environments and their protection rules.
+notes: Keyword variant of gh-ext-028.

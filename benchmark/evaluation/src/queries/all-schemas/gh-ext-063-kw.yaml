@@ -1,6 +1,6 @@
 id: gh-ext-063-kw
 schemaId: github
-query: issue comments mentioning user
+query: issue comments by user
 operation: |
   query {
     user(login: "octocat") {
@@ -8,7 +8,7 @@ operation: |
         nodes {
           body
           issue {
-            __typename
+            title
           }
         }
       }
@@ -16,6 +16,7 @@ operation: |
   }
 targetFields:
   - IssueComment.body
+  - Issue.title
 targetTypes:
   - IssueComment
   - Issue
@@ -27,8 +28,9 @@ mustInclude:
   - IssueCommentConnection.nodes
   - IssueComment.body
   - IssueComment.issue
+  - Issue.title
   - Query.user(login:)
   - User.issueComments(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-063. Issue comments for a user; mentions are matched in the body text.
+notes: Keyword variant of gh-ext-063.

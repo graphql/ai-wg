@@ -1,35 +1,40 @@
 id: gh-ext-031-kw
 schemaId: github
-query: pending status checks blocking pr
+query: pr status check contexts
 operation: |
   query {
     repository(name: "example", owner: "octocat") {
       pullRequest(number: 1) {
         statusCheckRollup {
           contexts(first: 10) {
-            __typename
+            nodes {
+              ... on StatusContext {
+                context
+                state
+              }
+            }
           }
         }
       }
     }
   }
 targetFields:
-  - CheckRun.status
-  - CheckRun.conclusion
+  - StatusContext.context
+  - StatusContext.state
 targetTypes:
-  - CheckRun
-  - Status
+  - StatusContext
 mustInclude:
   - Query.repository
   - Repository.pullRequest
   - PullRequest.statusCheckRollup
   - StatusCheckRollup.contexts
-  - CheckRun.status
-  - CheckRun.conclusion
+  - StatusCheckRollupContextConnection.nodes
+  - StatusContext.context
+  - StatusContext.state
   - Query.repository(name:)
   - Query.repository(owner:)
   - Repository.pullRequest(number:)
   - StatusCheckRollup.contexts(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-031. Walk the status check rollup contexts and filter PENDING runs.
+notes: Keyword variant of gh-ext-031.

@@ -1,37 +1,40 @@
 id: gh-ext-034-kw
 schemaId: github
-query: runner groups org repository access
+query: teams repository access org
 operation: |
   query {
     organization(login: "octocat") {
-      repositories(first: 10) {
+      teams(first: 5) {
         nodes {
-          visibility
-        }
-      }
-      team(slug: "example") {
-        repositories(first: 10) {
-          nodes {
-            visibility
+          name
+          slug
+          repositories(first: 5) {
+            nodes {
+              name
+            }
           }
         }
       }
     }
   }
 targetFields:
-  - Repository.visibility
+  - Team.name
+  - Team.slug
+  - Repository.name
 targetTypes:
+  - Team
   - Repository
+  - Organization
 mustInclude:
   - Query.organization
-  - Organization.repositories
-  - Repository.visibility
-  - Organization.team
+  - Organization.teams
+  - Team.name
+  - Team.slug
   - Team.repositories
-  - Organization.repositories(first:)
-  - Organization.team(slug:)
+  - Repository.name
+  - Organization.teams(first:)
   - Query.organization(login:)
   - Team.repositories(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of gh-ext-034. Runner groups are not in the schema; closest is org repositories and team-to-repo mapping that determines runner-group access.
+notes: Keyword variant of gh-ext-034.
