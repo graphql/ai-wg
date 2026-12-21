@@ -5,6 +5,7 @@ operation: |
   query {
     releasePipelines(first: 10) {
       nodes {
+        name
         stages(first: 10) {
           nodes {
             name
@@ -14,15 +15,18 @@ operation: |
     }
   }
 targetFields:
+  - ReleasePipeline.name
   - ReleaseStage.name
 targetTypes:
+  - ReleasePipeline
   - ReleaseStage
 mustInclude:
   - Query.releasePipelines
+  - ReleasePipeline.name
   - ReleasePipeline.stages
   - ReleaseStage.name
   - Query.releasePipelines(first:)
   - ReleasePipeline.stages(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-17. Release pipelines and their stages.
+notes: Keyword variant of lin-pm-17.

@@ -7,12 +7,11 @@ operation: |
       nodes {
         issue {
           id
+          title
         }
         project {
           id
-        }
-        cycle {
-          id
+          name
         }
       }
     }
@@ -24,8 +23,7 @@ mustInclude:
   - Query.favorites
   - Favorite.issue
   - Favorite.project
-  - Favorite.cycle
   - Query.favorites(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-10. Pinned/favorite items for the current viewer.
+notes: Keyword variant of lin-ic-10.

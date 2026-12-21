@@ -5,9 +5,10 @@ operation: |
   query {
     customers(first: 10) {
       nodes {
+        name
         size
         tier {
-          id
+          name
         }
       }
     }
@@ -23,4 +24,4 @@ mustInclude:
   - Query.customers(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-cs-7. Account-size segmentation.
+notes: Keyword variant of lin-cs-7.

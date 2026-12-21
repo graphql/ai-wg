@@ -3,7 +3,7 @@ schemaId: linear
 query: issue comments thread body user
 operation: |
   query {
-    issue(id: "<id>") {
+    issue(id: "ENG-7") {
       comments(first: 10) {
         nodes {
           body
@@ -38,4 +38,4 @@ mustInclude:
   - Query.issue(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-20. Threaded comments on an issue.
+notes: Keyword variant of lin-ic-20.

@@ -29,4 +29,4 @@ mustInclude:
   - User.assignedIssues(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-9. My work grouped by label.
+notes: Keyword variant of lin-ic-9.

@@ -6,24 +6,25 @@ operation: |
     viewer {
       createdIssues(first: 10) {
         nodes {
-          state {
-            id
-          }
+          id
+          title
           createdAt
         }
       }
     }
   }
 targetFields:
+  - Issue.title
   - Issue.createdAt
 targetTypes:
   - Issue
 mustInclude:
   - Query.viewer
   - User.createdIssues
-  - Issue.state
+  - Issue.id
+  - Issue.title
   - Issue.createdAt
   - User.createdIssues(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-5. Issues I personally filed.
+notes: Keyword variant of lin-ic-5.

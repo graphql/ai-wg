@@ -3,28 +3,28 @@ schemaId: linear
 query: customer needs issues feature requests linked
 operation: |
   query {
-    customerNeeds(first: 10) {
+    customerNeeds(first: 10, filter: { issue: { null: false } }) {
       nodes {
+        body
         issue {
-          id
+          identifier
         }
-        customer {
-          id
-        }
-        priority
       }
     }
   }
 targetFields:
-  - CustomerNeed.priority
+  - CustomerNeed.body
+  - Issue.identifier
 targetTypes:
   - CustomerNeed
+  - Issue
 mustInclude:
   - Query.customerNeeds
+  - CustomerNeed.body
   - CustomerNeed.issue
-  - CustomerNeed.customer
-  - CustomerNeed.priority
+  - Issue.identifier
   - Query.customerNeeds(first:)
+  - Query.customerNeeds(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-3. PM tracks customer feature requests linked to issues.
+notes: Keyword variant of lin-pm-3.

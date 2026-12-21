@@ -25,4 +25,4 @@ mustInclude:
   - User.teams(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-13. Teams the current user belongs to.
+notes: Keyword variant of lin-ic-13.

@@ -3,7 +3,7 @@ schemaId: linear
 query: cycle burndown open completed over time
 operation: |
   query {
-    cycle(id: "<id>") {
+    cycle(id: "cycle-engineering-current") {
       issues(first: 10) {
         nodes {
           state {
@@ -31,4 +31,4 @@ mustInclude:
   - Query.cycle(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-14. Burndown chart data for a cycle.
+notes: Keyword variant of lin-tl-14.

@@ -26,4 +26,4 @@ mustExclude: []
 shouldInclude:
   - UvIndex
   - Region.name
-notes: Keyword variant of sg-uv-index-by-region. Generated assuming LLM-as-caller without schema knowledge. Top cosine match is likely Query.uvIndex (national). Correct answer is the per-region nested path.
+notes: Keyword variant of sg-uv-index-by-region.

@@ -1,26 +1,31 @@
 id: lin-ic-4-kw
 schemaId: linear
-query: mentions notifications issues
+query: my recent issue notifications
 operation: |
   query {
     notifications(first: 10) {
       nodes {
-        type
-        actor {
-          id
+        ... on IssueNotification {
+          issue {
+            id
+            title
+          }
         }
       }
     }
   }
 targetFields:
-  - Notification.type
+  - IssueNotification.issue
+  - Issue.title
 targetTypes:
   - Notification
+  - IssueNotification
+  - Issue
 mustInclude:
   - Query.notifications
-  - Notification.type
-  - Notification.actor
+  - IssueNotification.issue
+  - Issue.title
   - Query.notifications(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-4. Mention notifications specifically.
+notes: Keyword variant of lin-ic-4.

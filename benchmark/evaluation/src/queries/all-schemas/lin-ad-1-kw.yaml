@@ -3,26 +3,26 @@ schemaId: linear
 query: admins workspace list
 operation: |
   query {
-    users(first: 10) {
+    users(filter: { admin: { eq: true } }, first: 50) {
       nodes {
+        id
+        name
         email
-        admin
-        active
       }
     }
   }
 targetFields:
+  - User.id
+  - User.name
   - User.email
-  - User.admin
-  - User.active
 targetTypes:
   - User
 mustInclude:
   - Query.users
+  - User.id
+  - User.name
   - User.email
-  - User.admin
-  - User.active
-  - Query.users(first:)
+  - Query.users(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-1. Admin user roster with role + status.
+notes: Keyword variant of lin-ad-1.

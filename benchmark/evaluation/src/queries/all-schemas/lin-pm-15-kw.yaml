@@ -3,7 +3,7 @@ schemaId: linear
 query: project updates timeline history
 operation: |
   query {
-    project(id: "<id>") {
+    project(id: "project-mobile-app") {
       projectUpdates(first: 10) {
         nodes {
           body
@@ -30,4 +30,4 @@ mustInclude:
   - Query.project(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-15. Project update timeline.
+notes: Keyword variant of lin-pm-15.

@@ -7,9 +7,12 @@ operation: |
       nodes {
         projects(first: 10) {
           nodes {
+            name
             targetDate
+            health
             status {
-              id
+              name
+              type
             }
           }
         }
@@ -17,17 +20,25 @@ operation: |
     }
   }
 targetFields:
+  - Project.name
   - Project.targetDate
+  - Project.health
+  - Project.status
 targetTypes:
   - Project
   - Roadmap
+  - ProjectStatus
 mustInclude:
   - Query.roadmaps
   - Roadmap.projects
+  - Project.name
   - Project.targetDate
+  - Project.health
   - Project.status
+  - ProjectStatus.name
+  - ProjectStatus.type
   - Query.roadmaps(first:)
   - Roadmap.projects(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-1. EM roadmap view — projects with target dates and overall status.
+notes: Keyword variant of lin-em-1.

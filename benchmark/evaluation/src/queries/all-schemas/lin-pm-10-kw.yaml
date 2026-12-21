@@ -1,30 +1,31 @@
 id: lin-pm-10-kw
 schemaId: linear
-query: next major release projects bundled
+query: projects bundled into releases
 operation: |
   query {
-    releases(first: 10) {
+    releases {
       nodes {
-        pipeline {
-          id
-        }
-        targetDate
-        stage {
-          id
+        name
+        issues(first: 50) {
+          nodes {
+            project {
+              name
+            }
+          }
         }
       }
     }
   }
 targetFields:
-  - Release.targetDate
+  - Project.name
 targetTypes:
   - Release
+  - Project
 mustInclude:
   - Query.releases
-  - Release.pipeline
-  - Release.targetDate
-  - Release.stage
-  - Query.releases(first:)
+  - Release.issues
+  - Issue.project
+  - Project.name
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-10. Cross-project release planning view.
+notes: Keyword variant of lin-pm-10.

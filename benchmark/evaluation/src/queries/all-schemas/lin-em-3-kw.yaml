@@ -5,13 +5,14 @@ operation: |
   query {
     projects(first: 10) {
       nodes {
+        name
         teams(first: 10) {
           nodes {
-            id
+            name
           }
         }
         lead {
-          id
+          name
         }
         targetDate
       }
@@ -19,15 +20,20 @@ operation: |
   }
 targetFields:
   - Project.targetDate
+  - Project.lead
+  - Project.name
 targetTypes:
   - Project
+  - User
 mustInclude:
   - Query.projects
   - Project.teams
   - Project.lead
   - Project.targetDate
+  - Project.name
+  - User.name
   - Project.teams(first:)
   - Query.projects(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-3. Cross-team projects with leads and dates.
+notes: Keyword variant of lin-em-3.

@@ -4,29 +4,29 @@ query: my open urgent priority issues
 operation: |
   query {
     viewer {
-      assignedIssues(first: 10) {
+      assignedIssues(first: 10, filter: { state: { type: { in: ["unstarted", "started"] } } }) {
         nodes {
+          title
           priority
-          dueDate
-          state {
-            id
-          }
+          priorityLabel
         }
       }
     }
   }
 targetFields:
+  - Issue.title
   - Issue.priority
-  - Issue.dueDate
+  - Issue.priorityLabel
 targetTypes:
   - Issue
 mustInclude:
   - Query.viewer
   - User.assignedIssues
+  - Issue.title
   - Issue.priority
-  - Issue.dueDate
-  - Issue.state
+  - Issue.priorityLabel
   - User.assignedIssues(first:)
+  - User.assignedIssues(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-2. My triage view of urgent work.
+notes: Keyword variant of lin-ic-2.

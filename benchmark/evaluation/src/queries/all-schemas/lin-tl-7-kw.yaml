@@ -3,27 +3,29 @@ schemaId: linear
 query: team workflow states order
 operation: |
   query {
-    workflowStates(first: 10) {
-      nodes {
-        type
-        team {
-          id
+    team(id: "Team:root/Team/0") {
+      states(first: 10) {
+        nodes {
+          name
+          type
+          position
         }
-        position
       }
     }
   }
 targetFields:
+  - WorkflowState.name
   - WorkflowState.type
   - WorkflowState.position
 targetTypes:
   - WorkflowState
 mustInclude:
-  - Query.workflowStates
+  - Query.team
+  - Team.states
+  - WorkflowState.name
   - WorkflowState.type
-  - WorkflowState.team
   - WorkflowState.position
-  - Query.workflowStates(first:)
+  - Query.team(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-7. Inspect workflow states (Todo/In Progress/Done) the team uses.
+notes: Keyword variant of lin-tl-7.

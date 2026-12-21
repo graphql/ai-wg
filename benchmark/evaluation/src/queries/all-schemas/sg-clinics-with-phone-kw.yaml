@@ -21,4 +21,4 @@ mustExclude: []
 shouldInclude:
   - Clinic.name
   - Clinic.programmes
-notes: Keyword variant of sg-clinics-with-phone. Generated assuming LLM-as-caller without schema knowledge. Standard list-with-filter shape.
+notes: Keyword variant of sg-clinics-with-phone.

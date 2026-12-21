@@ -5,7 +5,8 @@ operation: |
   query {
     teams(first: 10) {
       nodes {
-        members(first: 10) {
+        name
+        members(first: 50) {
           nodes {
             id
           }
@@ -15,15 +16,17 @@ operation: |
     }
   }
 targetFields:
+  - Team.name
   - Team.issueCount
 targetTypes:
   - Team
 mustInclude:
   - Query.teams
+  - Team.name
   - Team.members
   - Team.issueCount
   - Query.teams(first:)
   - Team.members(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-em-5. Org-wide head-count and issue volume per team.
+notes: Keyword variant of lin-em-5.

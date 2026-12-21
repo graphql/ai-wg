@@ -3,12 +3,13 @@ schemaId: linear
 query: issue customer ticket count needs
 operation: |
   query {
-    issue(id: "<id>") {
+    issue(id: "issue-eng-441") {
       customerTicketCount
       needs(first: 10) {
         nodes {
           customer {
             id
+            name
           }
         }
       }
@@ -16,15 +17,18 @@ operation: |
   }
 targetFields:
   - Issue.customerTicketCount
+  - Customer.name
 targetTypes:
   - Issue
+  - Customer
 mustInclude:
   - Query.issue
   - Issue.customerTicketCount
   - Issue.needs
   - CustomerNeed.customer
+  - Customer.name
   - Issue.needs(first:)
   - Query.issue(id:)
 mustExclude:
   - Mutation
-notes: "Keyword variant of lin-cs-6. How many customers asked for the same issue?"
+notes: "Keyword variant of lin-cs-6."

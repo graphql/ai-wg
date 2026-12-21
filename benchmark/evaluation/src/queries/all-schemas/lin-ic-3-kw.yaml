@@ -26,4 +26,4 @@ mustInclude:
   - Query.notifications(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-3. Unread inbox notifications.
+notes: Keyword variant of lin-ic-3.

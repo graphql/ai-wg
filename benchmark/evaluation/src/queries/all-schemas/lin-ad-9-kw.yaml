@@ -4,26 +4,23 @@ query: organization seats subscription plan
 operation: |
   query {
     organization {
-      userCount
-      createdAt
       subscription {
         seats
+        type
       }
     }
   }
 targetFields:
-  - Organization.userCount
-  - Organization.createdAt
   - PaidSubscription.seats
+  - PaidSubscription.type
 targetTypes:
   - Organization
   - PaidSubscription
 mustInclude:
   - Query.organization
-  - Organization.userCount
-  - Organization.createdAt
   - Organization.subscription
   - PaidSubscription.seats
+  - PaidSubscription.type
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-9. Org-wide license / seat usage.
+notes: Keyword variant of lin-ad-9.

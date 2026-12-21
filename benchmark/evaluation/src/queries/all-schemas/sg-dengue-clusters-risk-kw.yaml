@@ -21,4 +21,4 @@ mustInclude:
 mustExclude: []
 shouldInclude:
   - DengueCluster
-notes: Keyword variant of sg-dengue-clusters-risk. Generated assuming LLM-as-caller without schema knowledge. The schema models clusters via DengueCluster + risk fields. Loose 'must' since the exact risk field name varies.
+notes: Keyword variant of sg-dengue-clusters-risk.

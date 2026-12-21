@@ -7,7 +7,7 @@ operation: |
       nodes {
         type
         actor {
-          id
+          name
         }
         createdAt
       }
@@ -16,6 +16,7 @@ operation: |
 targetFields:
   - AuditEntry.type
   - AuditEntry.createdAt
+  - User.name
 targetTypes:
   - AuditEntry
 mustInclude:
@@ -24,6 +25,7 @@ mustInclude:
   - AuditEntry.actor
   - AuditEntry.createdAt
   - Query.auditEntries(first:)
+  - User.name
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ad-7. Security audit log review.
+notes: Keyword variant of lin-ad-7.

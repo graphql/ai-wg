@@ -3,31 +3,36 @@ schemaId: linear
 query: urgent high priority issues approaching due date
 operation: |
   query {
-    issues(first: 10) {
+    issues(first: 10, filter: { priority: { in: [1, 2] }, state: { type: { in: ["unstarted", "started"] } }, dueDate: { null: false } }) {
       nodes {
+        title
         priority
-        state {
-          id
-        }
-        assignee {
-          id
-        }
+        priorityLabel
         dueDate
+        state {
+          name
+          type
+        }
       }
     }
   }
 targetFields:
+  - Issue.title
   - Issue.priority
+  - Issue.priorityLabel
   - Issue.dueDate
+  - Issue.state
 targetTypes:
   - Issue
 mustInclude:
   - Query.issues
+  - Issue.title
   - Issue.priority
-  - Issue.state
-  - Issue.assignee
+  - Issue.priorityLabel
   - Issue.dueDate
+  - Issue.state
   - Query.issues(first:)
+  - Query.issues(filter:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-3. Team lead triages urgent unassigned/at-risk work via priority and due dates.
+notes: Keyword variant of lin-tl-3.

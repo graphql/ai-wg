@@ -1,27 +1,28 @@
 id: lin-cs-10-kw
 schemaId: linear
-query: customer owner slack channel domains
+query: customer account owner slack channel
 operation: |
   query {
-    customer(id: "<id>") {
+    customer(id: "customer-globex") {
       owner {
         id
+        name
       }
       slackChannelId
-      domains
     }
   }
 targetFields:
   - Customer.slackChannelId
-  - Customer.domains
+  - User.name
 targetTypes:
   - Customer
+  - User
 mustInclude:
   - Query.customer
   - Customer.owner
   - Customer.slackChannelId
-  - Customer.domains
+  - User.name
   - Query.customer(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-cs-10. Customer owner / slack channel directory.
+notes: Keyword variant of lin-cs-10.

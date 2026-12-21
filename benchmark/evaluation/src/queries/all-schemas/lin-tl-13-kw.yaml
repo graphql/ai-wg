@@ -3,7 +3,7 @@ schemaId: linear
 query: design team workflow states
 operation: |
   query {
-    team(id: "<id>") {
+    team(id: "team-design") {
       states(first: 10) {
         nodes {
           name
@@ -30,4 +30,4 @@ mustInclude:
   - Team.states(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-tl-13. Per-team workflow customization.
+notes: Keyword variant of lin-tl-13.

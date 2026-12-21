@@ -3,14 +3,11 @@ schemaId: linear
 query: issue attachments files links
 operation: |
   query {
-    issue(id: "<id>") {
+    issue(id: "ENG-321") {
       attachments(first: 10) {
         nodes {
           title
           url
-          creator {
-            id
-          }
         }
       }
     }
@@ -26,9 +23,8 @@ mustInclude:
   - Issue.attachments
   - Attachment.title
   - Attachment.url
-  - Attachment.creator
   - Issue.attachments(first:)
   - Query.issue(id:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-25. Files attached to an issue.
+notes: Keyword variant of lin-ic-25.

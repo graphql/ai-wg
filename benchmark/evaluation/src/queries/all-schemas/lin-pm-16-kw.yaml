@@ -5,22 +5,27 @@ operation: |
   query {
     projectMilestones(first: 10) {
       nodes {
+        id
+        name
         targetDate
         project {
           id
+          name
         }
       }
     }
   }
 targetFields:
+  - ProjectMilestone.name
   - ProjectMilestone.targetDate
 targetTypes:
   - ProjectMilestone
 mustInclude:
   - Query.projectMilestones
+  - ProjectMilestone.name
   - ProjectMilestone.targetDate
   - ProjectMilestone.project
   - Query.projectMilestones(first:)
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-pm-16. All upcoming milestones across projects.
+notes: Keyword variant of lin-pm-16.

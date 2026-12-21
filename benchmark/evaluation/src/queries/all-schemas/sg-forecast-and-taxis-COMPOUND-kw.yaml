@@ -31,4 +31,4 @@ mustInclude:
 mustExclude: []
 shouldInclude:
   - RegionForecast
-notes: Keyword variant of sg-forecast-and-taxis-COMPOUND. Generated assuming LLM-as-caller without schema knowledge. Intentionally compound. The eval runner invokes the algorithm once per subQuery; results are unioned before metric calculation. Tests the caller-splits contract.
+notes: Keyword variant of sg-forecast-and-taxis-COMPOUND.

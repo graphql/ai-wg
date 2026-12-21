@@ -44,4 +44,4 @@ mustInclude:
   - NotificationCategoryPreferences.assignments
 mustExclude:
   - Mutation
-notes: Keyword variant of lin-ic-23. Notification preferences settings.
+notes: Keyword variant of lin-ic-23.
