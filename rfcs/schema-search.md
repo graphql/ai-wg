@@ -463,13 +463,27 @@ these rules:
 - A union keeps only the members that are in the slice. If no member remains,
   the service drops the union.
 - An enum keeps all its values if a field in the slice returns it. An enum that
-  the slice uses only in arguments and input fields MAY omit values, except a
-  value that a default value in the slice uses.
+  the slice uses only in arguments and input fields MAY omit values.
 - A field keeps all its required arguments, and an input type keeps all its
   required fields. A slice MAY omit an optional argument or an optional input
   field. Default values and `@oneOf` stay as they are. Without these rules, an
   operation can validate against the slice and fail against the full schema.
-- If the slice applies a directive, the slice also defines that directive.
+- An input field or an enum value stays if a default value or a directive
+  application in the slice uses it, including inside a list or an input object.
+  Otherwise the slice contains a value that its own types reject.
+- A field that implements an interface field keeps every argument that the
+  interface field keeps in the slice. Otherwise the type no longer implements
+  the interface.
+- If the slice applies a directive, the slice also defines that directive. A
+  directive definition keeps all its required arguments, and every argument that
+  an application in the slice uses. Otherwise an operation can leave out an
+  argument that the full schema requires.
+- A type is a root operation type in the slice only if it is that root operation
+  type in the full schema. The slice includes a `schema` definition whenever the
+  default type names would give a different mapping. For example, a full schema
+  can define a type named `Mutation` that is not its mutation root. A slice that
+  returns this type and omits the `schema` definition accepts a mutation that
+  the full schema rejects.
 - Each type, field, argument, input field and enum value in the slice exists in
   the full schema with the same name and type.
 
@@ -478,16 +492,21 @@ meant to give the guarantee of requirement 3. The enum rule gives the guarantee
 of requirement 4 for enums.
 
 The first rule follows the September 2025 edition, which requires an object or
-interface type to define at least one field. The GraphQL working group is
-relaxing this rule in [graphql-spec#1228][spec-1228] and [#1249][spec-1249],
-partly for schema subsets for AI. Under an edition that adopts these changes, a
-slice can keep an empty referenced type, such as `type Book {}`, instead of
-dropping it. Such a slice is valid only under that edition, so a client that
-parses an older edition says so with `v` ([section 2](#2-request-parameters)).
-This document requires neither behavior.
+interface type to define at least one field. That edition also requires an input
+type to define at least one field and an enum to define at least one value, so
+under it a slice that includes such a type keeps one. The GraphQL working group
+is relaxing these rules in [graphql-spec#1228][spec-1228], which includes
+[#1249][spec-1249] for input types and [#1261][spec-1261] for enums, partly for
+schema subsets for AI. Under an edition that adopts these changes, a slice can
+keep an empty referenced type, such as `type Book {}` or `input IssueFilter {}`,
+instead of dropping it or keeping a field that no intent needs. Such a slice is
+valid only under that edition, so a client that parses an older edition says so
+with `v` ([section 2](#2-request-parameters)). This document requires neither
+behavior.
 
 [spec-1228]: https://github.com/graphql/graphql-spec/pull/1228
 [spec-1249]: https://github.com/graphql/graphql-spec/pull/1249
+[spec-1261]: https://github.com/graphql/graphql-spec/pull/1261
 
 To show the enum rule, take this part of a GitHub-like schema:
 
