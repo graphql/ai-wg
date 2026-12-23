@@ -457,11 +457,13 @@ these rules:
 
 - An object or interface type stays only if it keeps at least one field. If a
   type becomes empty, the service drops it and the fields that return it.
-- A type keeps an `implements` clause only if the interface is also in the
-  slice. Every interface that this interface implements must also be in the
-  slice. The type keeps every field of that interface that the slice includes.
-- A union keeps only the members that are in the slice. If no member remains,
-  the service drops the union.
+- A type keeps an `implements` clause if, and only if, the interface is also in
+  the slice. The type keeps every field of that interface that the slice
+  includes.
+- A union keeps every member that is in the slice, and no other. If no member
+  remains, the service drops the union. Without this rule and the one before it,
+  a field can stop being a valid implementation of an interface field, because
+  its return type is no longer a subtype.
 - An enum keeps all its values if a field in the slice returns it. An enum that
   the slice uses only in arguments and input fields MAY omit values.
 - A field keeps all its required arguments, and an input type keeps all its
@@ -472,12 +474,14 @@ these rules:
   application in the slice uses it, including inside a list or an input object.
   Otherwise the slice contains a value that its own types reject.
 - A field that implements an interface field keeps every argument that the
-  interface field keeps in the slice. Otherwise the type no longer implements
-  the interface.
+  interface field keeps in the slice. The interface field keeps every argument
+  that an implementing field in the slice requires. Otherwise the type no longer
+  implements the interface.
 - If the slice applies a directive, the slice also defines that directive. A
   directive definition keeps all its required arguments, and every argument that
-  an application in the slice uses. Otherwise an operation can leave out an
-  argument that the full schema requires.
+  an application in the slice uses. Its locations and `repeatable` stay as they
+  are. Otherwise an operation can leave out an argument that the full schema
+  requires, or apply the directive where the full schema does not allow it.
 - A type is a root operation type in the slice only if it is that root operation
   type in the full schema. The slice includes a `schema` definition whenever the
   default type names would give a different mapping. For example, a full schema
@@ -488,8 +492,9 @@ these rules:
   the full schema with the same name and type.
 
 A conformance test can check the last rule directly. Together, the rules are
-meant to give the guarantee of requirement 3. The enum rule gives the guarantee
-of requirement 4 for enums.
+meant to give the guarantee of requirement 3. They assume that the slice already
+defines every type that it references and keeps the query root, as requirements
+1 and 5 say. The enum rule gives the guarantee of requirement 4 for enums.
 
 The first rule follows the September 2025 edition, which requires an object or
 interface type to define at least one field. That edition also requires an input
