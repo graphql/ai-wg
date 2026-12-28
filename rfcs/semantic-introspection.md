@@ -146,7 +146,7 @@ Represents a schema definition matched by semantic search.
 type __SearchResult {
   """
   Schema coordinate identifying the matched definition.
-  For example: "Query.user" or "Mutation.createPost(input: )"
+  For example: "Query.user" or "Mutation.createPost(input:)"
   """
   coordinate: String!
 
